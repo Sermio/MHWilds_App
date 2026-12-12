@@ -1,6 +1,28 @@
 {
   "announcements": [
     {
+      "id": "2026-12-api-incident",
+      "date": "2026-12-12",
+      "title": {
+        "en": "Data service issues",
+        "es": "Problemas con el servicio de datos",
+        "fr": "Problèmes avec le service de données",
+        "it": "Problemi con il servizio dati",
+        "pl": "Problemy z usługą danych",
+        "pt": "Problemas no serviço de dados",
+        "de": "Probleme mit dem Datendienst"
+      },
+      "body": {
+        "en": "The game data service is currently slow and sometimes returns errors, so some data may not load. We are investigating. Data already saved on your device keeps working; try again in a while.",
+        "es": "El servicio de datos del juego va lento y a veces devuelve errores, por lo que puede que algunos datos no se carguen. Estamos investigando la incidencia. Los datos ya guardados en tu dispositivo siguen funcionando; vuelve a intentarlo dentro de un rato.",
+        "fr": "Le service de données du jeu est actuellement lent et renvoie parfois des erreurs, certaines données peuvent donc ne pas se charger. Nous enquêtons. Les données déjà enregistrées sur votre appareil continuent de fonctionner ; réessayez dans un moment.",
+        "it": "Il servizio dati del gioco è lento e a volte restituisce errori, quindi alcuni dati potrebbero non caricarsi. Stiamo indagando. I dati già salvati sul dispositivo continuano a funzionare; riprova tra un po'.",
+        "pl": "Usługa danych gry działa wolno i czasem zwraca błędy, więc część danych może się nie wczytać. Badamy sprawę. Dane zapisane już na urządzeniu nadal działają; spróbuj ponownie za jakiś czas.",
+        "pt": "O serviço de dados do jogo está lento e às vezes retorna erros, então alguns dados podem não carregar. Estamos investigando. Os dados já salvos no dispositivo continuam funcionando; tente novamente daqui a pouco.",
+        "de": "Der Spieldaten-Dienst ist derzeit langsam und liefert manchmal Fehler, daher werden einige Daten möglicherweise nicht geladen. Wir untersuchen das Problem. Bereits auf dem Gerät gespeicherte Daten funktionieren weiterhin; bitte versuche es später erneut."
+      }
+    },
+    {
       "id": "2026-10-big-update",
       "date": "2026-10-17",
       "title": {
