@@ -6,6 +6,7 @@ import 'package:mhwilds_app/providers/decorations_provider.dart';
 import 'package:mhwilds_app/providers/items_provider.dart';
 import 'package:mhwilds_app/providers/locale_provider.dart';
 import 'package:mhwilds_app/providers/locations_provider.dart';
+import 'package:mhwilds_app/providers/missions_provider.dart';
 import 'package:mhwilds_app/providers/monsters_provider.dart';
 import 'package:mhwilds_app/providers/skills_provider.dart';
 import 'package:mhwilds_app/providers/talismans_provider.dart';
@@ -39,6 +40,7 @@ List<SingleChildWidget> dataProviders({CachedApi? api}) => [
       _followingLocale(() => MonstersProvider(api: api)),
       _followingLocale(() => LocationsProvider(api: api)),
       _followingLocale(() => WeaponsProvider(api: api)),
+      _followingLocale(() => MissionsProvider(api: api)),
       // Trae todos los idiomas en un archivo: no sigue a LocaleProvider.
       ChangeNotifierProvider(create: (_) => AnnouncementsProvider(api: api)),
     ];

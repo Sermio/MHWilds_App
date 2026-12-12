@@ -11,7 +11,6 @@
 -Añadir web para administrador y gestion de anuncios desde ahi o de otra manera? @done
 -si metemos Firebase, meter login por google? serviría para algo? a parte de enviarle el login a la webview del buildcrafter? @done
 -Los filtros tapan elementos de las listas en la parte superior donde está el filtro, en todas las pantallas con filtros, o sea todos los listados @done
--Añadir buy me a koffee en pantalla de ajustes
 -Los elementos del drawer están coloreados de marron como si estuvieran todos seleccionados, pasa en modo claro y oscuro. @done
 -Abrir un arbol de la lista de armas da error @done
 -El layout de los stats en las pantallas de detalles de armas y armaduras no me gusta del todo, algunos estan centrados, otros no, antes estaban separados el nombre y el valor cada uno en un extremo etc. @done

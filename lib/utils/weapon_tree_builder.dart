@@ -22,7 +22,8 @@ class WeaponTreeBuilder {
     final Set<int> visitedIds = {current.id};
 
     while (current.crafting.previous != null) {
-      final Weapon? previousWeapon = provider.getWeaponById(current.crafting.previous!.id);
+      final Weapon? previousWeapon =
+          provider.getWeaponById(current.crafting.previous!.id);
       if (previousWeapon == null) {
         // Cannot trace further back, consider current as root.
         break;
@@ -41,9 +42,10 @@ class WeaponTreeBuilder {
     return _buildNode(rootWeapon, provider, null, {});
   }
 
-  static TreeNode _buildNode(Weapon weapon, WeaponsProvider provider, TreeNode? parent, Set<int> visitedInBranch) {
+  static TreeNode _buildNode(Weapon weapon, WeaponsProvider provider,
+      TreeNode? parent, Set<int> visitedInBranch) {
     final node = TreeNode(weapon: weapon, parent: parent);
-    
+
     // Create a new visited set for this branch path to prevent circular branches
     final newVisited = Set<int>.from(visitedInBranch)..add(weapon.id);
 
@@ -53,7 +55,8 @@ class WeaponTreeBuilder {
 
         final branchWeapon = provider.getWeaponById(branchRef.id);
         if (branchWeapon != null) {
-          final childNode = _buildNode(branchWeapon, provider, node, newVisited);
+          final childNode =
+              _buildNode(branchWeapon, provider, node, newVisited);
           node.children.add(childNode);
         }
       }

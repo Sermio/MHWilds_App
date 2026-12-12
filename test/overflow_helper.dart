@@ -10,6 +10,7 @@ import 'package:mhwilds_app/providers/armor_sets_provider.dart';
 import 'package:mhwilds_app/providers/decorations_provider.dart';
 import 'package:mhwilds_app/providers/items_provider.dart';
 import 'package:mhwilds_app/providers/locations_provider.dart';
+import 'package:mhwilds_app/providers/missions_provider.dart';
 import 'package:mhwilds_app/providers/monsters_provider.dart';
 import 'package:mhwilds_app/providers/skills_provider.dart';
 import 'package:mhwilds_app/providers/talismans_provider.dart';
@@ -45,6 +46,7 @@ class FixtureProviders {
   late final SkillsProvider skills;
   late final ItemsProvider items;
   late final LocationsProvider locations;
+  late final MissionsProvider missions;
   late final AnnouncementsProvider announcements;
 
   static Future<FixtureProviders> load(WidgetTester tester) async {
@@ -77,6 +79,7 @@ class FixtureProviders {
       ..skills = SkillsProvider(api: api)
       ..items = ItemsProvider(api: api)
       ..locations = LocationsProvider(api: api)
+      ..missions = MissionsProvider(api: api)
       ..announcements = AnnouncementsProvider(api: api);
     await tester.runAsync(() => Future.wait([
           p.monsters.fetch(),
@@ -87,6 +90,7 @@ class FixtureProviders {
           p.skills.fetch(),
           p.items.fetch(),
           p.locations.fetch(),
+          p.missions.fetch(),
         ]));
     return p;
   }
@@ -100,6 +104,7 @@ class FixtureProviders {
         ChangeNotifierProvider<SkillsProvider>.value(value: skills),
         ChangeNotifierProvider<ItemsProvider>.value(value: items),
         ChangeNotifierProvider<LocationsProvider>.value(value: locations),
+        ChangeNotifierProvider<MissionsProvider>.value(value: missions),
         ChangeNotifierProvider<AnnouncementsProvider>.value(
             value: announcements),
       ];

@@ -331,5 +331,54 @@
   "rewardCarveRottenSevered": "Despiece (podrido, parte cortada)",
   "rewardCarveCrystallized": "Despiece (cristalizado)",
   "rewardBrokenFragment": "Fragmento roto",
-  "maps": "Mapas"
+  "maps": "Mapas",
+  "missions": "Misiones",
+  "loadingMissions": "Cargando misiones...",
+  "noMissionsFound": "No se encontraron misiones",
+  "missionKindMain": "Historia principal",
+  "missionKindSide": "Historia secundaria",
+  "missionKindExtra": "Extra",
+  "missionKindOptional": "Misiones opcionales",
+  "missionKindAssignment": "Encargos",
+  "objectiveKindHunt": "Cazar",
+  "objectiveKindKill": "Abatir",
+  "objectiveKindCapture": "Capturar",
+  "objectiveKindCollect": "Recolectar",
+  "objectiveKindTransport": "Transportar",
+  "objectiveKindArena": "Arena",
+  "objectiveKindBossRush": "Combate sucesivo",
+  "objectiveKindRepel": "Ahuyentar",
+  "missionObjective": "Objetivo",
+  "missionLocation": "Ubicación",
+  "missionTargets": "Objetivos",
+  "missionTasks": "Pasos",
+  "missionClient": "Cliente",
+  "missionLevel": "Nivel de misión",
+  "missionTimeLimit": "Límite de tiempo",
+  "missionMinutes": "{n} min",
+  "@missionMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "missionLives": "Vidas",
+  "missionHunterRank": "Rango de cazador",
+  "missionMaxPlayers": "Máx. de jugadores",
+  "missionRewards": "Recompensas",
+  "missionZenny": "Zenis",
+  "missionHrPoints": "Puntos de RC",
+  "missionGuildPoints": "Puntos de gremio",
+  "missionSmallMonsters": "Monstruos pequeños",
+  "missionChapter": "Capítulo {n}",
+  "@missionChapter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "missionDropChance": "Probabilidad",
+  "missionKindAll": "Todas"
 }

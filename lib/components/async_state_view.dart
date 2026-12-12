@@ -87,9 +87,7 @@ class _Message extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            leading ??
-                Icon(icon,
-                    size: 64, color: scheme.onSurfaceVariant),
+            leading ?? Icon(icon, size: 64, color: scheme.onSurfaceVariant),
             const SizedBox(height: 16),
             Text(
               title,
@@ -105,7 +103,10 @@ class _Message extends StatelessWidget {
               Text(
                 subtitle!,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: scheme.onSurfaceVariant),
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium!
+                    .copyWith(color: scheme.onSurfaceVariant),
               ),
             ],
             if (action != null) ...[const SizedBox(height: 24), action!],

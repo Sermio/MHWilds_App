@@ -917,6 +917,115 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get maps => 'Mapas';
+
+  @override
+  String get missions => 'Misiones';
+
+  @override
+  String get loadingMissions => 'Cargando misiones...';
+
+  @override
+  String get noMissionsFound => 'No se encontraron misiones';
+
+  @override
+  String get missionKindMain => 'Historia principal';
+
+  @override
+  String get missionKindSide => 'Historia secundaria';
+
+  @override
+  String get missionKindExtra => 'Extra';
+
+  @override
+  String get missionKindOptional => 'Misiones opcionales';
+
+  @override
+  String get missionKindAssignment => 'Encargos';
+
+  @override
+  String get objectiveKindHunt => 'Cazar';
+
+  @override
+  String get objectiveKindKill => 'Abatir';
+
+  @override
+  String get objectiveKindCapture => 'Capturar';
+
+  @override
+  String get objectiveKindCollect => 'Recolectar';
+
+  @override
+  String get objectiveKindTransport => 'Transportar';
+
+  @override
+  String get objectiveKindArena => 'Arena';
+
+  @override
+  String get objectiveKindBossRush => 'Combate sucesivo';
+
+  @override
+  String get objectiveKindRepel => 'Ahuyentar';
+
+  @override
+  String get missionObjective => 'Objetivo';
+
+  @override
+  String get missionLocation => 'Ubicación';
+
+  @override
+  String get missionTargets => 'Objetivos';
+
+  @override
+  String get missionTasks => 'Pasos';
+
+  @override
+  String get missionClient => 'Cliente';
+
+  @override
+  String get missionLevel => 'Nivel de misión';
+
+  @override
+  String get missionTimeLimit => 'Límite de tiempo';
+
+  @override
+  String missionMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String get missionLives => 'Vidas';
+
+  @override
+  String get missionHunterRank => 'Rango de cazador';
+
+  @override
+  String get missionMaxPlayers => 'Máx. de jugadores';
+
+  @override
+  String get missionRewards => 'Recompensas';
+
+  @override
+  String get missionZenny => 'Zenis';
+
+  @override
+  String get missionHrPoints => 'Puntos de RC';
+
+  @override
+  String get missionGuildPoints => 'Puntos de gremio';
+
+  @override
+  String get missionSmallMonsters => 'Monstruos pequeños';
+
+  @override
+  String missionChapter(int n) {
+    return 'Capítulo $n';
+  }
+
+  @override
+  String get missionDropChance => 'Probabilidad';
+
+  @override
+  String get missionKindAll => 'Todas';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

@@ -1832,6 +1832,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Maps'**
   String get maps;
+
+  /// No description provided for @missions.
+  ///
+  /// In en, this message translates to:
+  /// **'Missions'**
+  String get missions;
+
+  /// No description provided for @loadingMissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading missions...'**
+  String get loadingMissions;
+
+  /// No description provided for @noMissionsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No missions found'**
+  String get noMissionsFound;
+
+  /// No description provided for @missionKindMain.
+  ///
+  /// In en, this message translates to:
+  /// **'Main story'**
+  String get missionKindMain;
+
+  /// No description provided for @missionKindSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Side story'**
+  String get missionKindSide;
+
+  /// No description provided for @missionKindExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra'**
+  String get missionKindExtra;
+
+  /// No description provided for @missionKindOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional quests'**
+  String get missionKindOptional;
+
+  /// No description provided for @missionKindAssignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignments'**
+  String get missionKindAssignment;
+
+  /// No description provided for @objectiveKindHunt.
+  ///
+  /// In en, this message translates to:
+  /// **'Hunt'**
+  String get objectiveKindHunt;
+
+  /// No description provided for @objectiveKindKill.
+  ///
+  /// In en, this message translates to:
+  /// **'Slay'**
+  String get objectiveKindKill;
+
+  /// No description provided for @objectiveKindCapture.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture'**
+  String get objectiveKindCapture;
+
+  /// No description provided for @objectiveKindCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get objectiveKindCollect;
+
+  /// No description provided for @objectiveKindTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get objectiveKindTransport;
+
+  /// No description provided for @objectiveKindArena.
+  ///
+  /// In en, this message translates to:
+  /// **'Arena'**
+  String get objectiveKindArena;
+
+  /// No description provided for @objectiveKindBossRush.
+  ///
+  /// In en, this message translates to:
+  /// **'Boss rush'**
+  String get objectiveKindBossRush;
+
+  /// No description provided for @objectiveKindRepel.
+  ///
+  /// In en, this message translates to:
+  /// **'Repel'**
+  String get objectiveKindRepel;
+
+  /// No description provided for @missionObjective.
+  ///
+  /// In en, this message translates to:
+  /// **'Objective'**
+  String get missionObjective;
+
+  /// No description provided for @missionLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get missionLocation;
+
+  /// No description provided for @missionTargets.
+  ///
+  /// In en, this message translates to:
+  /// **'Targets'**
+  String get missionTargets;
+
+  /// No description provided for @missionTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get missionTasks;
+
+  /// No description provided for @missionClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get missionClient;
+
+  /// No description provided for @missionLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quest level'**
+  String get missionLevel;
+
+  /// No description provided for @missionTimeLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Time limit'**
+  String get missionTimeLimit;
+
+  /// No description provided for @missionMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String missionMinutes(int n);
+
+  /// No description provided for @missionLives.
+  ///
+  /// In en, this message translates to:
+  /// **'Lives'**
+  String get missionLives;
+
+  /// No description provided for @missionHunterRank.
+  ///
+  /// In en, this message translates to:
+  /// **'Hunter Rank'**
+  String get missionHunterRank;
+
+  /// No description provided for @missionMaxPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Max players'**
+  String get missionMaxPlayers;
+
+  /// No description provided for @missionRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewards'**
+  String get missionRewards;
+
+  /// No description provided for @missionZenny.
+  ///
+  /// In en, this message translates to:
+  /// **'Zenny'**
+  String get missionZenny;
+
+  /// No description provided for @missionHrPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'HR points'**
+  String get missionHrPoints;
+
+  /// No description provided for @missionGuildPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Guild points'**
+  String get missionGuildPoints;
+
+  /// No description provided for @missionSmallMonsters.
+  ///
+  /// In en, this message translates to:
+  /// **'Small monsters'**
+  String get missionSmallMonsters;
+
+  /// No description provided for @missionChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {n}'**
+  String missionChapter(int n);
+
+  /// No description provided for @missionDropChance.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop chance'**
+  String get missionDropChance;
+
+  /// No description provided for @missionKindAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get missionKindAll;
 }
 
 class _AppLocalizationsDelegate

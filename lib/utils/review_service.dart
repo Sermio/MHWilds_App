@@ -8,7 +8,8 @@ class ReviewService {
 
   static const String _keyUniqueDays = 'review_unique_days_v1';
   static const String _keyLastOpenDate = 'review_last_open_date_v1';
-  static const String _keyHasReviewedOrRejected = 'review_has_reviewed_rejected_v1';
+  static const String _keyHasReviewedOrRejected =
+      'review_has_reviewed_rejected_v1';
 
   /// Increments unique day count if it's a new day.
   /// Should be called during app initialization (e.g. in HomeScreen initState).
@@ -28,8 +29,9 @@ class ReviewService {
   /// Triggers on the 3rd unique day of usage.
   static Future<void> checkAndShowReview(BuildContext context) async {
     final prefs = await SharedPreferences.getInstance();
-    final hasReviewedOrRejected = prefs.getBool(_keyHasReviewedOrRejected) ?? false;
-    
+    final hasReviewedOrRejected =
+        prefs.getBool(_keyHasReviewedOrRejected) ?? false;
+
     if (hasReviewedOrRejected) return;
 
     final uniqueDays = prefs.getInt(_keyUniqueDays) ?? 0;
@@ -59,10 +61,8 @@ class ReviewService {
       builder: (ctx) => AlertDialog(
         backgroundColor: colorScheme.surfaceContainerHighest,
         surfaceTintColor: Colors.transparent,
-        title: Text(
-          l10n.rateAppTitle, 
-          style: const TextStyle(fontWeight: FontWeight.bold)
-        ),
+        title: Text(l10n.rateAppTitle,
+            style: const TextStyle(fontWeight: FontWeight.bold)),
         content: Text(l10n.rateAppMessage),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         actions: [
@@ -72,17 +72,15 @@ class ReviewService {
               await prefs.setBool(_keyHasReviewedOrRejected, true);
               if (ctx.mounted) Navigator.pop(ctx);
             },
-            child: Text(
-              l10n.rateAppNo, 
-              style: TextStyle(color: colorScheme.secondary)
-            ),
+            child: Text(l10n.rateAppNo,
+                style: TextStyle(color: colorScheme.secondary)),
           ),
           FilledButton(
             onPressed: () async {
               final prefs = await SharedPreferences.getInstance();
               await prefs.setBool(_keyHasReviewedOrRejected, true);
               if (ctx.mounted) Navigator.pop(ctx);
-              
+
               if (await _inAppReview.isAvailable()) {
                 await _inAppReview.requestReview();
               } else {

@@ -30,9 +30,9 @@ class ArmorSet {
         json['group_bonus'] ??
         json['groupbonus'];
 
-    // Robustez: si la API envía un bono bajo el nombre 'setBonus' pero contiene 'ranks', 
+    // Robustez: si la API envía un bono bajo el nombre 'setBonus' pero contiene 'ranks',
     // lo tratamos como un 'groupBonus' para no perder la información detallada.
-    if ((rawBonus is Map && rawBonus.containsKey('ranks')) && 
+    if ((rawBonus is Map && rawBonus.containsKey('ranks')) &&
         !(rawGroupBonus is Map && rawGroupBonus.containsKey('ranks'))) {
       rawGroupBonus = rawBonus;
     }
@@ -53,9 +53,8 @@ class ArmorSet {
       setBonusSkill: Bonus.fromJson(rawBonus is Map
           ? Map<String, dynamic>.from(rawBonus)
           : (rawBonus is int ? {'id': rawBonus} : {})),
-      groupBonusSkill: GroupBonus.fromJson(rawGroupBonus is Map
-          ? Map<String, dynamic>.from(rawGroupBonus)
-          : {}),
+      groupBonusSkill: GroupBonus.fromJson(
+          rawGroupBonus is Map ? Map<String, dynamic>.from(rawGroupBonus) : {}),
       id: json['id'] as int? ?? 0,
       gameId: json['gameId'] as int? ?? (json['game_id'] as int? ?? 0),
     );
@@ -98,7 +97,8 @@ class GroupBonus {
       id: json['id'] as int? ??
           (json['groupBonusId'] as int? ??
               (json['group_bonus_id'] as int? ?? 0)),
-      name: json['name'] as String? ?? ((json['skill'] as Map<String, dynamic>?)?['name'] as String? ?? ''),
+      name: json['name'] as String? ??
+          ((json['skill'] as Map<String, dynamic>?)?['name'] as String? ?? ''),
       skill: Skill.fromJson(json['skill'] as Map<String, dynamic>? ?? {}),
       ranks: (json['ranks'] as List? ?? [])
           .map((rankJson) => Rank.fromJson(rankJson))
@@ -186,7 +186,9 @@ class SkillWithLevel {
       level: json['level'] as int? ??
           (json['rank'] as int? ?? (json['skillLevel'] as int? ?? 0)),
       description: json['description'] as String? ??
-          ((json['skill'] as Map<String, dynamic>?)?['description'] as String? ?? ''),
+          ((json['skill'] as Map<String, dynamic>?)?['description']
+                  as String? ??
+              ''),
     );
   }
 }

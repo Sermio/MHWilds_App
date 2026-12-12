@@ -58,7 +58,8 @@ class _SkillDetailsState extends State<SkillDetails> {
                   const SizedBox(height: 16),
                   Text(
                     l10n.loadingSkills,
-                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: colorScheme.onSurface.withValues(alpha: 0.7)),
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                        color: colorScheme.onSurface.withValues(alpha: 0.7)),
                   ),
                 ],
               ),
@@ -102,10 +103,12 @@ class _SkillDetailsState extends State<SkillDetails> {
                                   width: 80,
                                   height: 80,
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(AppRadius.md),
+                                    borderRadius:
+                                        BorderRadius.circular(AppRadius.md),
                                   ),
                                   child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(AppRadius.md),
+                                    borderRadius:
+                                        BorderRadius.circular(AppRadius.md),
                                     child: SkillSpriteIcon(
                                       iconId: skill.icon?.id,
                                       iconKind: skill.icon?.kind,
@@ -122,7 +125,12 @@ class _SkillDetailsState extends State<SkillDetails> {
                                 // Nombre de la skill
                                 Text(
                                   skill.name,
-                                  style: Theme.of(context).textTheme.headlineSmall!.copyWith(fontWeight: FontWeight.bold, color: colorScheme.onSurface),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineSmall!
+                                      .copyWith(
+                                          fontWeight: FontWeight.bold,
+                                          color: colorScheme.onSurface),
                                   textAlign: TextAlign.center,
                                 ),
                                 const SizedBox(height: 8),
@@ -130,8 +138,13 @@ class _SkillDetailsState extends State<SkillDetails> {
                                 if (skill.description.isNotEmpty) ...[
                                   Text(
                                     skill.description,
-                                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: colorScheme.onSurface
-                                          .withValues(alpha: 0.8), height: 1.4),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyLarge!
+                                        .copyWith(
+                                            color: colorScheme.onSurface
+                                                .withValues(alpha: 0.8),
+                                            height: 1.4),
                                     textAlign: TextAlign.center,
                                   ),
                                 ],
@@ -155,17 +168,20 @@ class _SkillDetailsState extends State<SkillDetails> {
                                 ),
                                 const SizedBox(height: 16),
                                 ...skill.ranks.map((rank) {
-                                  final bool isCurrentLevel = widget.skillsLevels !=
-                                          null &&
-                                      index < widget.skillsLevels!.length &&
-                                      rank.level == widget.skillsLevels![index];
+                                  final bool isCurrentLevel =
+                                      widget.skillsLevels != null &&
+                                          index < widget.skillsLevels!.length &&
+                                          rank.level ==
+                                              widget.skillsLevels![index];
 
                                   return Container(
-                                    margin: const EdgeInsets.only(bottom: AppSpacing.lg),
+                                    margin: const EdgeInsets.only(
+                                        bottom: AppSpacing.lg),
                                     padding: const EdgeInsets.all(20),
                                     decoration: BoxDecoration(
                                       color: isCurrentLevel
-                                          ? colorScheme.primary.withValues(alpha: 0.1)
+                                          ? colorScheme.primary
+                                              .withValues(alpha: 0.1)
                                           : colorScheme.surfaceContainerHighest,
                                       borderRadius: BorderRadius.circular(16),
                                       border: Border.all(
@@ -194,13 +210,22 @@ class _SkillDetailsState extends State<SkillDetails> {
                                                     : colorScheme.onSurface
                                                         .withValues(alpha: 0.4),
                                                 borderRadius:
-                                                    BorderRadius.circular(AppRadius.lg),
+                                                    BorderRadius.circular(
+                                                        AppRadius.lg),
                                               ),
                                               child: Text(
                                                 '${AppLocalizations.of(context)!.level} ${rank.level}',
-                                                style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.bold, color: isCurrentLevel
-                                                      ? colorScheme.onPrimary
-                                                      : colorScheme.surface),
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .bodyMedium!
+                                                    .copyWith(
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: isCurrentLevel
+                                                            ? colorScheme
+                                                                .onPrimary
+                                                            : colorScheme
+                                                                .surface),
                                               ),
                                             ),
                                             if (rank.setPiecesRequired > 0) ...[
@@ -214,9 +239,15 @@ class _SkillDetailsState extends State<SkillDetails> {
                                         const SizedBox(height: 12),
                                         Text(
                                           rank.description,
-                                          style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: colorScheme.onSurface, height: 1.4, fontWeight: isCurrentLevel
-                                                ? FontWeight.w500
-                                                : FontWeight.normal),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodyLarge!
+                                              .copyWith(
+                                                  color: colorScheme.onSurface,
+                                                  height: 1.4,
+                                                  fontWeight: isCurrentLevel
+                                                      ? FontWeight.w500
+                                                      : FontWeight.normal),
                                         ),
                                       ],
                                     ),

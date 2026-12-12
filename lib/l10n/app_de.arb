@@ -323,5 +323,54 @@
   "rewardCarveRottenSevered": "Zerlegen (verfault, abgetrennt)",
   "rewardCarveCrystallized": "Zerlegen (kristallisiert)",
   "rewardBrokenFragment": "Zerbrochenes Fragment",
-  "maps": "Karten"
+  "maps": "Karten",
+  "missions": "Missionen",
+  "loadingMissions": "Missionen werden geladen...",
+  "noMissionsFound": "Keine Missionen gefunden",
+  "missionKindMain": "Hauptgeschichte",
+  "missionKindSide": "Nebengeschichte",
+  "missionKindExtra": "Extra",
+  "missionKindOptional": "Optionale Quests",
+  "missionKindAssignment": "Aufträge",
+  "objectiveKindHunt": "Jagen",
+  "objectiveKindKill": "Erlegen",
+  "objectiveKindCapture": "Fangen",
+  "objectiveKindCollect": "Sammeln",
+  "objectiveKindTransport": "Transportieren",
+  "objectiveKindArena": "Arena",
+  "objectiveKindBossRush": "Boss-Rush",
+  "objectiveKindRepel": "Abwehren",
+  "missionObjective": "Ziel",
+  "missionLocation": "Ort",
+  "missionTargets": "Ziele",
+  "missionTasks": "Schritte",
+  "missionClient": "Auftraggeber",
+  "missionLevel": "Questlevel",
+  "missionTimeLimit": "Zeitlimit",
+  "missionMinutes": "{n} Min.",
+  "@missionMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "missionLives": "Leben",
+  "missionHunterRank": "Jägerrang",
+  "missionMaxPlayers": "Max. Spieler",
+  "missionRewards": "Belohnungen",
+  "missionZenny": "Zenny",
+  "missionHrPoints": "JR-Punkte",
+  "missionGuildPoints": "Gildenpunkte",
+  "missionSmallMonsters": "Kleine Monster",
+  "missionChapter": "Kapitel {n}",
+  "@missionChapter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "missionDropChance": "Chance",
+  "missionKindAll": "Alle"
 }

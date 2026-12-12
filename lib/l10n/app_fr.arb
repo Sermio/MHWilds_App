@@ -314,5 +314,54 @@
   "rewardCarveRottenSevered": "Dépeçage (pourri, partie tranchée)",
   "rewardCarveCrystallized": "Dépeçage (cristallisé)",
   "rewardBrokenFragment": "Fragment brisé",
-  "maps": "Cartes"
+  "maps": "Cartes",
+  "missions": "Missions",
+  "loadingMissions": "Chargement des missions...",
+  "noMissionsFound": "Aucune mission trouvée",
+  "missionKindMain": "Histoire principale",
+  "missionKindSide": "Histoire secondaire",
+  "missionKindExtra": "Extra",
+  "missionKindOptional": "Quêtes facultatives",
+  "missionKindAssignment": "Assignations",
+  "objectiveKindHunt": "Chasser",
+  "objectiveKindKill": "Éliminer",
+  "objectiveKindCapture": "Capturer",
+  "objectiveKindCollect": "Récolter",
+  "objectiveKindTransport": "Transporter",
+  "objectiveKindArena": "Arène",
+  "objectiveKindBossRush": "Enchaînement de boss",
+  "objectiveKindRepel": "Repousser",
+  "missionObjective": "Objectif",
+  "missionLocation": "Lieu",
+  "missionTargets": "Cibles",
+  "missionTasks": "Étapes",
+  "missionClient": "Client",
+  "missionLevel": "Niveau de quête",
+  "missionTimeLimit": "Limite de temps",
+  "missionMinutes": "{n} min",
+  "@missionMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "missionLives": "Vies",
+  "missionHunterRank": "Rang de chasseur",
+  "missionMaxPlayers": "Joueurs max.",
+  "missionRewards": "Récompenses",
+  "missionZenny": "Zennys",
+  "missionHrPoints": "Points de RC",
+  "missionGuildPoints": "Points de guilde",
+  "missionSmallMonsters": "Petits monstres",
+  "missionChapter": "Chapitre {n}",
+  "@missionChapter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "missionDropChance": "Probabilité",
+  "missionKindAll": "Toutes"
 }

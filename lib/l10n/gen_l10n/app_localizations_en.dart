@@ -914,4 +914,113 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get maps => 'Maps';
+
+  @override
+  String get missions => 'Missions';
+
+  @override
+  String get loadingMissions => 'Loading missions...';
+
+  @override
+  String get noMissionsFound => 'No missions found';
+
+  @override
+  String get missionKindMain => 'Main story';
+
+  @override
+  String get missionKindSide => 'Side story';
+
+  @override
+  String get missionKindExtra => 'Extra';
+
+  @override
+  String get missionKindOptional => 'Optional quests';
+
+  @override
+  String get missionKindAssignment => 'Assignments';
+
+  @override
+  String get objectiveKindHunt => 'Hunt';
+
+  @override
+  String get objectiveKindKill => 'Slay';
+
+  @override
+  String get objectiveKindCapture => 'Capture';
+
+  @override
+  String get objectiveKindCollect => 'Collect';
+
+  @override
+  String get objectiveKindTransport => 'Transport';
+
+  @override
+  String get objectiveKindArena => 'Arena';
+
+  @override
+  String get objectiveKindBossRush => 'Boss rush';
+
+  @override
+  String get objectiveKindRepel => 'Repel';
+
+  @override
+  String get missionObjective => 'Objective';
+
+  @override
+  String get missionLocation => 'Location';
+
+  @override
+  String get missionTargets => 'Targets';
+
+  @override
+  String get missionTasks => 'Steps';
+
+  @override
+  String get missionClient => 'Client';
+
+  @override
+  String get missionLevel => 'Quest level';
+
+  @override
+  String get missionTimeLimit => 'Time limit';
+
+  @override
+  String missionMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String get missionLives => 'Lives';
+
+  @override
+  String get missionHunterRank => 'Hunter Rank';
+
+  @override
+  String get missionMaxPlayers => 'Max players';
+
+  @override
+  String get missionRewards => 'Rewards';
+
+  @override
+  String get missionZenny => 'Zenny';
+
+  @override
+  String get missionHrPoints => 'HR points';
+
+  @override
+  String get missionGuildPoints => 'Guild points';
+
+  @override
+  String get missionSmallMonsters => 'Small monsters';
+
+  @override
+  String missionChapter(int n) {
+    return 'Chapter $n';
+  }
+
+  @override
+  String get missionDropChance => 'Drop chance';
+
+  @override
+  String get missionKindAll => 'All';
 }

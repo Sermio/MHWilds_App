@@ -60,7 +60,8 @@ class CraftingCostsBody extends StatelessWidget {
               alignment: WrapAlignment.center,
               children: [
                 if (crafting.craftingZennyCost > 0)
-                  ZennyCostChip(label: l10n.craft, cost: crafting.craftingZennyCost),
+                  ZennyCostChip(
+                      label: l10n.craft, cost: crafting.craftingZennyCost),
                 if (crafting.upgradeZennyCost > 0)
                   ZennyCostChip(
                       label: l10n.upgrade, cost: crafting.upgradeZennyCost),

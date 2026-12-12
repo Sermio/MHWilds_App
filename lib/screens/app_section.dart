@@ -8,6 +8,7 @@ import 'package:mhwilds_app/screens/build_optimizer_screen.dart';
 import 'package:mhwilds_app/screens/decorations_list.dart';
 import 'package:mhwilds_app/screens/items_list.dart';
 import 'package:mhwilds_app/screens/maps_list.dart';
+import 'package:mhwilds_app/screens/missions_list.dart';
 import 'package:mhwilds_app/screens/monsters_list.dart';
 import 'package:mhwilds_app/screens/settings.dart';
 import 'package:mhwilds_app/screens/skills_list.dart';
@@ -27,6 +28,7 @@ enum AppSection {
   skills,
   items,
   locations,
+  missions,
   buildCrafter,
   buildOptimizer,
 }
@@ -41,6 +43,7 @@ extension AppSectionView on AppSection {
         AppSection.skills => l10n.skills,
         AppSection.items => l10n.items,
         AppSection.locations => l10n.maps,
+        AppSection.missions => l10n.missions,
         AppSection.buildCrafter => l10n.buildCrafter,
         AppSection.buildOptimizer => l10n.buildOptimizer,
       };
@@ -54,6 +57,7 @@ extension AppSectionView on AppSection {
         AppSection.skills => const SkillList(),
         AppSection.items => const ItemList(),
         AppSection.locations => const MapsList(),
+        AppSection.missions => const MissionsList(),
         AppSection.buildCrafter => const BuildCrafterScreen(),
         AppSection.buildOptimizer => const BuildOptimizerScreen(),
       };
@@ -67,6 +71,7 @@ extension AppSectionView on AppSection {
         AppSection.skills => Icons.flash_on,
         AppSection.items => Icons.inventory_2,
         AppSection.locations => Icons.map,
+        AppSection.missions => Icons.assignment,
         AppSection.buildCrafter => Icons.handyman,
         AppSection.buildOptimizer => Icons.auto_graph,
       };
@@ -80,6 +85,7 @@ extension AppSectionView on AppSection {
         AppSection.skills => Colors.green[600]!,
         AppSection.items => Colors.orange[600]!,
         AppSection.locations => Colors.blue[400]!,
+        AppSection.missions => Colors.amber[700]!,
         AppSection.buildCrafter => Colors.deepPurple.shade400,
         AppSection.buildOptimizer => Colors.teal[600]!,
       };
@@ -111,7 +117,10 @@ extension AppSectionView on AppSection {
         SkillSpriteIcon(iconId: 1, size: 30, fallback: fallback),
       AppSection.items => asset('assets/imgs/drawer/potion.png'),
       AppSection.locations => asset('assets/imgs/drawer/camp.webp'),
-      AppSection.buildCrafter || AppSection.buildOptimizer => fallback,
+      AppSection.missions ||
+      AppSection.buildCrafter ||
+      AppSection.buildOptimizer =>
+        fallback,
     };
   }
 

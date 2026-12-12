@@ -920,4 +920,113 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get maps => 'Mappe';
+
+  @override
+  String get missions => 'Missioni';
+
+  @override
+  String get loadingMissions => 'Caricamento missioni...';
+
+  @override
+  String get noMissionsFound => 'Nessuna missione trovata';
+
+  @override
+  String get missionKindMain => 'Storia principale';
+
+  @override
+  String get missionKindSide => 'Storia secondaria';
+
+  @override
+  String get missionKindExtra => 'Extra';
+
+  @override
+  String get missionKindOptional => 'Missioni facoltative';
+
+  @override
+  String get missionKindAssignment => 'Incarichi';
+
+  @override
+  String get objectiveKindHunt => 'Cacciare';
+
+  @override
+  String get objectiveKindKill => 'Abbattere';
+
+  @override
+  String get objectiveKindCapture => 'Catturare';
+
+  @override
+  String get objectiveKindCollect => 'Raccogliere';
+
+  @override
+  String get objectiveKindTransport => 'Trasportare';
+
+  @override
+  String get objectiveKindArena => 'Arena';
+
+  @override
+  String get objectiveKindBossRush => 'Boss rush';
+
+  @override
+  String get objectiveKindRepel => 'Respingere';
+
+  @override
+  String get missionObjective => 'Obiettivo';
+
+  @override
+  String get missionLocation => 'Luogo';
+
+  @override
+  String get missionTargets => 'Bersagli';
+
+  @override
+  String get missionTasks => 'Fasi';
+
+  @override
+  String get missionClient => 'Committente';
+
+  @override
+  String get missionLevel => 'Livello missione';
+
+  @override
+  String get missionTimeLimit => 'Limite di tempo';
+
+  @override
+  String missionMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String get missionLives => 'Vite';
+
+  @override
+  String get missionHunterRank => 'Grado cacciatore';
+
+  @override
+  String get missionMaxPlayers => 'Giocatori max.';
+
+  @override
+  String get missionRewards => 'Ricompense';
+
+  @override
+  String get missionZenny => 'Zenny';
+
+  @override
+  String get missionHrPoints => 'Punti GC';
+
+  @override
+  String get missionGuildPoints => 'Punti gilda';
+
+  @override
+  String get missionSmallMonsters => 'Mostri piccoli';
+
+  @override
+  String missionChapter(int n) {
+    return 'Capitolo $n';
+  }
+
+  @override
+  String get missionDropChance => 'Probabilità';
+
+  @override
+  String get missionKindAll => 'Tutte';
 }

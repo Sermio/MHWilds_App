@@ -919,6 +919,115 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get maps => 'Mapas';
+
+  @override
+  String get missions => 'Missões';
+
+  @override
+  String get loadingMissions => 'A carregar missões...';
+
+  @override
+  String get noMissionsFound => 'Nenhuma missão encontrada';
+
+  @override
+  String get missionKindMain => 'História principal';
+
+  @override
+  String get missionKindSide => 'História secundária';
+
+  @override
+  String get missionKindExtra => 'Extra';
+
+  @override
+  String get missionKindOptional => 'Missões opcionais';
+
+  @override
+  String get missionKindAssignment => 'Encomendas';
+
+  @override
+  String get objectiveKindHunt => 'Caçar';
+
+  @override
+  String get objectiveKindKill => 'Abater';
+
+  @override
+  String get objectiveKindCapture => 'Capturar';
+
+  @override
+  String get objectiveKindCollect => 'Recolher';
+
+  @override
+  String get objectiveKindTransport => 'Transportar';
+
+  @override
+  String get objectiveKindArena => 'Arena';
+
+  @override
+  String get objectiveKindBossRush => 'Sequência de chefes';
+
+  @override
+  String get objectiveKindRepel => 'Afugentar';
+
+  @override
+  String get missionObjective => 'Objetivo';
+
+  @override
+  String get missionLocation => 'Local';
+
+  @override
+  String get missionTargets => 'Alvos';
+
+  @override
+  String get missionTasks => 'Etapas';
+
+  @override
+  String get missionClient => 'Cliente';
+
+  @override
+  String get missionLevel => 'Nível da missão';
+
+  @override
+  String get missionTimeLimit => 'Limite de tempo';
+
+  @override
+  String missionMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String get missionLives => 'Vidas';
+
+  @override
+  String get missionHunterRank => 'Rank de caçador';
+
+  @override
+  String get missionMaxPlayers => 'Máx. de jogadores';
+
+  @override
+  String get missionRewards => 'Recompensas';
+
+  @override
+  String get missionZenny => 'Zenny';
+
+  @override
+  String get missionHrPoints => 'Pontos de RC';
+
+  @override
+  String get missionGuildPoints => 'Pontos da guilda';
+
+  @override
+  String get missionSmallMonsters => 'Monstros pequenos';
+
+  @override
+  String missionChapter(int n) {
+    return 'Capítulo $n';
+  }
+
+  @override
+  String get missionDropChance => 'Probabilidade';
+
+  @override
+  String get missionKindAll => 'Todas';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1720,4 +1829,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get openLink => 'Abrir link';
+
+  @override
+  String get loadingMissions => 'Carregando missões...';
 }

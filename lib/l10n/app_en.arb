@@ -349,5 +349,54 @@
   "rewardCarveRottenSevered": "Carve (Rotten, Severed)",
   "rewardCarveCrystallized": "Carve (Crystallized)",
   "rewardBrokenFragment": "Broken Fragment",
-  "maps": "Maps"
+  "maps": "Maps",
+  "missions": "Missions",
+  "loadingMissions": "Loading missions...",
+  "noMissionsFound": "No missions found",
+  "missionKindMain": "Main story",
+  "missionKindSide": "Side story",
+  "missionKindExtra": "Extra",
+  "missionKindOptional": "Optional quests",
+  "missionKindAssignment": "Assignments",
+  "objectiveKindHunt": "Hunt",
+  "objectiveKindKill": "Slay",
+  "objectiveKindCapture": "Capture",
+  "objectiveKindCollect": "Collect",
+  "objectiveKindTransport": "Transport",
+  "objectiveKindArena": "Arena",
+  "objectiveKindBossRush": "Boss rush",
+  "objectiveKindRepel": "Repel",
+  "missionObjective": "Objective",
+  "missionLocation": "Location",
+  "missionTargets": "Targets",
+  "missionTasks": "Steps",
+  "missionClient": "Client",
+  "missionLevel": "Quest level",
+  "missionTimeLimit": "Time limit",
+  "missionMinutes": "{n} min",
+  "@missionMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "missionLives": "Lives",
+  "missionHunterRank": "Hunter Rank",
+  "missionMaxPlayers": "Max players",
+  "missionRewards": "Rewards",
+  "missionZenny": "Zenny",
+  "missionHrPoints": "HR points",
+  "missionGuildPoints": "Guild points",
+  "missionSmallMonsters": "Small monsters",
+  "missionChapter": "Chapter {n}",
+  "@missionChapter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "missionDropChance": "Drop chance",
+  "missionKindAll": "All"
 }

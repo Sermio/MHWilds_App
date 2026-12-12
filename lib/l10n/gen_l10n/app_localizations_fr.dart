@@ -921,4 +921,113 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get maps => 'Cartes';
+
+  @override
+  String get missions => 'Missions';
+
+  @override
+  String get loadingMissions => 'Chargement des missions...';
+
+  @override
+  String get noMissionsFound => 'Aucune mission trouvée';
+
+  @override
+  String get missionKindMain => 'Histoire principale';
+
+  @override
+  String get missionKindSide => 'Histoire secondaire';
+
+  @override
+  String get missionKindExtra => 'Extra';
+
+  @override
+  String get missionKindOptional => 'Quêtes facultatives';
+
+  @override
+  String get missionKindAssignment => 'Assignations';
+
+  @override
+  String get objectiveKindHunt => 'Chasser';
+
+  @override
+  String get objectiveKindKill => 'Éliminer';
+
+  @override
+  String get objectiveKindCapture => 'Capturer';
+
+  @override
+  String get objectiveKindCollect => 'Récolter';
+
+  @override
+  String get objectiveKindTransport => 'Transporter';
+
+  @override
+  String get objectiveKindArena => 'Arène';
+
+  @override
+  String get objectiveKindBossRush => 'Enchaînement de boss';
+
+  @override
+  String get objectiveKindRepel => 'Repousser';
+
+  @override
+  String get missionObjective => 'Objectif';
+
+  @override
+  String get missionLocation => 'Lieu';
+
+  @override
+  String get missionTargets => 'Cibles';
+
+  @override
+  String get missionTasks => 'Étapes';
+
+  @override
+  String get missionClient => 'Client';
+
+  @override
+  String get missionLevel => 'Niveau de quête';
+
+  @override
+  String get missionTimeLimit => 'Limite de temps';
+
+  @override
+  String missionMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String get missionLives => 'Vies';
+
+  @override
+  String get missionHunterRank => 'Rang de chasseur';
+
+  @override
+  String get missionMaxPlayers => 'Joueurs max.';
+
+  @override
+  String get missionRewards => 'Récompenses';
+
+  @override
+  String get missionZenny => 'Zennys';
+
+  @override
+  String get missionHrPoints => 'Points de RC';
+
+  @override
+  String get missionGuildPoints => 'Points de guilde';
+
+  @override
+  String get missionSmallMonsters => 'Petits monstres';
+
+  @override
+  String missionChapter(int n) {
+    return 'Chapitre $n';
+  }
+
+  @override
+  String get missionDropChance => 'Probabilité';
+
+  @override
+  String get missionKindAll => 'Toutes';
 }

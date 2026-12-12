@@ -66,7 +66,12 @@ class ItemDetails extends StatelessWidget {
                     // Nombre del item
                     Text(
                       item.name,
-                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(fontWeight: FontWeight.bold, color: colorScheme.onSurface),
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineSmall!
+                          .copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: colorScheme.onSurface),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 8),
@@ -74,7 +79,9 @@ class ItemDetails extends StatelessWidget {
                     if (item.description.isNotEmpty) ...[
                       Text(
                         item.description,
-                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: colorScheme.onSurface.withValues(alpha: 0.8), height: 1.4),
+                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                            color: colorScheme.onSurface.withValues(alpha: 0.8),
+                            height: 1.4),
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -114,14 +121,22 @@ class ItemDetails extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(children: [Icon(
-                          Icons.construction,
-                          size: 20,
-                          color: colorScheme.primary,
-                        ), const SizedBox(width: 8), Flexible(child: Text(
-                          AppLocalizations.of(context)!.requiredMaterials,
-                          style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.w600, color: colorScheme.onSurface.withValues(alpha: 0.8)),
-                        ))]),
+                    Row(children: [
+                      Icon(
+                        Icons.construction,
+                        size: 20,
+                        color: colorScheme.primary,
+                      ),
+                      const SizedBox(width: 8),
+                      Flexible(
+                          child: Text(
+                        AppLocalizations.of(context)!.requiredMaterials,
+                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color:
+                                colorScheme.onSurface.withValues(alpha: 0.8)),
+                      ))
+                    ]),
                     const SizedBox(height: 16),
                     Wrap(
                       spacing: 8,
@@ -156,12 +171,18 @@ class ItemDetails extends StatelessWidget {
                               const SizedBox(width: 8),
                               // Nombre del material
                               ConstrainedBox(
-                                constraints: const BoxConstraints(maxWidth: 170),
+                                constraints:
+                                    const BoxConstraints(maxWidth: 170),
                                 child: Text(
                                   recipeItem.name,
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
-                                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: colorScheme.onSurface, fontWeight: FontWeight.w500),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge!
+                                      .copyWith(
+                                          color: colorScheme.onSurface,
+                                          fontWeight: FontWeight.w500),
                                 ),
                               ),
                               // Símbolo "+" si no es el último
@@ -172,8 +193,8 @@ class ItemDetails extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.bold,
-                                    color:
-                                        colorScheme.onSurface.withValues(alpha: 0.8),
+                                    color: colorScheme.onSurface
+                                        .withValues(alpha: 0.8),
                                   ),
                                 ),
                                 const SizedBox(width: 8),
@@ -209,8 +230,8 @@ class ItemDetails extends StatelessWidget {
                     .toList();
 
                 return Container(
-                  margin:
-                      const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
+                  margin: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
                   decoration: BoxDecoration(
                     color: colorScheme.surface,
                     borderRadius: BorderRadius.circular(AppRadius.lg),
@@ -241,10 +262,12 @@ class ItemDetails extends StatelessWidget {
                                 width: 40,
                                 height: 40,
                                 decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(AppRadius.sm),
+                                  borderRadius:
+                                      BorderRadius.circular(AppRadius.sm),
                                 ),
                                 child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(AppRadius.sm),
+                                  borderRadius:
+                                      BorderRadius.circular(AppRadius.sm),
                                   child: MonsterIcon(monster.id,
                                       placeholderIconSize: 20),
                                 ),
@@ -272,7 +295,13 @@ class ItemDetails extends StatelessWidget {
                           children: [
                             Text(
                               AppLocalizations.of(context)!.dropConditions,
-                              style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.w600, color: colorScheme.onSurface.withValues(alpha: 0.8)),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyLarge!
+                                  .copyWith(
+                                      fontWeight: FontWeight.w600,
+                                      color: colorScheme.onSurface
+                                          .withValues(alpha: 0.8)),
                             ),
                             const SizedBox(height: 16),
                             DropChanceTable(rows: [

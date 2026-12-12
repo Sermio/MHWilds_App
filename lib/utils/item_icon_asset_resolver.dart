@@ -24,7 +24,8 @@ class ItemIconAssetResolver {
         assets = manifest.listAssets().where((a) => a.startsWith(_assetsBase));
       } catch (e) {
         try {
-          final manifestContent = await rootBundle.loadString('AssetManifest.json');
+          final manifestContent =
+              await rootBundle.loadString('AssetManifest.json');
           final Map<String, dynamic> manifestMap = json.decode(manifestContent);
           assets = manifestMap.keys.where((a) => a.startsWith(_assetsBase));
         } catch (e2) {
@@ -106,7 +107,8 @@ class ItemIconAssetResolver {
     }
 
     if (normalizedKind == 'extract') {
-      final extractColorCandidates = _colorCandidates(apiColor).toSet().toList();
+      final extractColorCandidates =
+          _colorCandidates(apiColor).toSet().toList();
       for (final color in extractColorCandidates) {
         final byKindAndColor = _byKindColor['chemical|$color'];
         if (byKindAndColor != null) return byKindAndColor;
@@ -136,7 +138,8 @@ class ItemIconAssetResolver {
     if (resolvedSlot != null && resolvedSlot > 0) {
       for (final kind in kindCandidates) {
         for (final color in colorCandidates) {
-          final exact = _decorationBySlotKindColor['$resolvedSlot|$kind|$color'];
+          final exact =
+              _decorationBySlotKindColor['$resolvedSlot|$kind|$color'];
           if (exact != null) return exact;
         }
       }
@@ -197,7 +200,11 @@ class ItemIconAssetResolver {
     int? slot,
   }) async {
     await ensureIndexLoaded();
-    return resolveDecorationSync(apiColor: apiColor, decorationName: decorationName, apiKind: apiKind, slot: slot);
+    return resolveDecorationSync(
+        apiColor: apiColor,
+        decorationName: decorationName,
+        apiKind: apiKind,
+        slot: slot);
   }
 
   static List<String> _kindCandidates(String apiKind) {
@@ -230,7 +237,10 @@ class ItemIconAssetResolver {
       'mantle': ['cape'],
       'medulla': ['monster-part-special', 'monster-part'],
       'mystery-artian': ['weapon-shard-random', 'weapon-shard'],
-      'mystery-decoration': ['decoration-random-sword', 'decoration-random-armor'],
+      'mystery-decoration': [
+        'decoration-random-sword',
+        'decoration-random-armor'
+      ],
       'mystery-material': ['rare-question-mark', 'question-mark-special'],
       'nut': ['pod', 'ammo'],
       'phial': ['vial'],

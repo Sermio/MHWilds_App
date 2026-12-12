@@ -33,8 +33,7 @@ class ArmorCraftingSection extends StatelessWidget {
       title: l10n.craftingMaterials,
       child: Column(
         children: [
-          if (materials.isNotEmpty)
-            MaterialCostTable(materials: materials),
+          if (materials.isNotEmpty) MaterialCostTable(materials: materials),
           if (zennyCost > 0) ...[
             SizedBox(height: materials.isEmpty ? 8 : 20),
             materials.isEmpty

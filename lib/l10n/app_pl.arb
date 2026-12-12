@@ -323,5 +323,54 @@
   "rewardCarveRottenSevered": "Skórowanie (zgniłe, odcięta część)",
   "rewardCarveCrystallized": "Skórowanie (skrystalizowane)",
   "rewardBrokenFragment": "Złamany fragment",
-  "maps": "Mapy"
+  "maps": "Mapy",
+  "missions": "Misje",
+  "loadingMissions": "Ładowanie misji...",
+  "noMissionsFound": "Nie znaleziono misji",
+  "missionKindMain": "Główna fabuła",
+  "missionKindSide": "Fabuła poboczna",
+  "missionKindExtra": "Dodatkowe",
+  "missionKindOptional": "Zadania opcjonalne",
+  "missionKindAssignment": "Zlecenia",
+  "objectiveKindHunt": "Poluj",
+  "objectiveKindKill": "Zgładź",
+  "objectiveKindCapture": "Schwytaj",
+  "objectiveKindCollect": "Zbierz",
+  "objectiveKindTransport": "Transportuj",
+  "objectiveKindArena": "Arena",
+  "objectiveKindBossRush": "Seria bossów",
+  "objectiveKindRepel": "Odeprzyj",
+  "missionObjective": "Cel",
+  "missionLocation": "Lokacja",
+  "missionTargets": "Cele",
+  "missionTasks": "Etapy",
+  "missionClient": "Zleceniodawca",
+  "missionLevel": "Poziom zadania",
+  "missionTimeLimit": "Limit czasu",
+  "missionMinutes": "{n} min",
+  "@missionMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "missionLives": "Życia",
+  "missionHunterRank": "Ranga łowcy",
+  "missionMaxPlayers": "Maks. graczy",
+  "missionRewards": "Nagrody",
+  "missionZenny": "Zeny",
+  "missionHrPoints": "Punkty RŁ",
+  "missionGuildPoints": "Punkty gildii",
+  "missionSmallMonsters": "Małe potwory",
+  "missionChapter": "Rozdział {n}",
+  "@missionChapter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "missionDropChance": "Szansa",
+  "missionKindAll": "Wszystkie"
 }

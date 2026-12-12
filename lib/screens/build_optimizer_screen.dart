@@ -137,7 +137,12 @@ class _BuildOptimizerScreenState extends State<BuildOptimizerScreen> {
                         const SizedBox(height: 12),
                         Text(
                           AppLocalizations.of(context)!.webViewNotSupported,
-                          style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.w600, color: colorScheme.onSurface),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyLarge!
+                              .copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: colorScheme.onSurface),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 8),
@@ -153,7 +158,8 @@ class _BuildOptimizerScreenState extends State<BuildOptimizerScreen> {
                         FilledButton.icon(
                           onPressed: _openOptimizerExternal,
                           icon: const Icon(Icons.launch),
-                          label: Text(AppLocalizations.of(context)!.openOptimizer),
+                          label:
+                              Text(AppLocalizations.of(context)!.openOptimizer),
                         ),
                       ],
                     ),
@@ -174,13 +180,19 @@ Future<void> showBuildOptimizerCreditsDialog(BuildContext context) async {
     context: context,
     builder: (dialogContext) {
       final cs = Theme.of(dialogContext).colorScheme;
-      final bodyStyle = Theme.of(context).textTheme.bodyLarge!.copyWith(color: cs.onSurface, height: 1.4);
+      final bodyStyle = Theme.of(context)
+          .textTheme
+          .bodyLarge!
+          .copyWith(color: cs.onSurface, height: 1.4);
       return AlertDialog(
         backgroundColor: cs.surfaceContainerHighest,
         surfaceTintColor: Colors.transparent,
         title: Text(
           l10n.buildOptimizer,
-          style: Theme.of(context).textTheme.titleLarge!.copyWith(color: cs.onSurface, fontWeight: FontWeight.w600),
+          style: Theme.of(context)
+              .textTheme
+              .titleLarge!
+              .copyWith(color: cs.onSurface, fontWeight: FontWeight.w600),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -240,4 +252,3 @@ Future<void> showBuildOptimizerCreditsDialog(BuildContext context) async {
     },
   );
 }
-

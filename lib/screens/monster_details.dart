@@ -91,7 +91,7 @@ class _MonsterDetailsState extends State<MonsterDetails> {
 
         return Scaffold(
           appBar: AppBar(
-        flexibleSpace: const AppBarBackground(),
+            flexibleSpace: const AppBarBackground(),
             title: Text(monster.name),
             centerTitle: true,
           ),

@@ -3,6 +3,9 @@ import 'package:mhwilds_app/l10n/gen_l10n/app_localizations.dart';
 
 class Monster {
   final int id;
+
+  /// Id del juego: lo usan las misiones para referirse al monstruo.
+  final int gameId;
   final String kind;
   final String species;
   final List<String> elements;
@@ -22,6 +25,7 @@ class Monster {
 
   Monster({
     required this.id,
+    this.gameId = 0,
     required this.kind,
     required this.species,
     required this.elements,
@@ -43,6 +47,7 @@ class Monster {
   factory Monster.fromJson(Map<String, dynamic> json) {
     return Monster(
       id: json['id'] ?? 0,
+      gameId: json['gameId'] ?? 0,
       kind: json['kind'] ?? '',
       species: json['species'] ?? '',
       elements: List<String>.from(json['elements'] ?? []),

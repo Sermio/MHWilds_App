@@ -10,6 +10,7 @@ import 'package:mhwilds_app/screens/decorations_list.dart';
 import 'package:mhwilds_app/screens/home.dart';
 import 'package:mhwilds_app/screens/items_list.dart';
 import 'package:mhwilds_app/screens/maps_list.dart';
+import 'package:mhwilds_app/screens/missions_list.dart';
 import 'package:mhwilds_app/screens/monsters_list.dart';
 import 'package:mhwilds_app/screens/skills_list.dart';
 import 'package:mhwilds_app/screens/talismans_list.dart';
@@ -32,6 +33,7 @@ void main() {
       l10n.skills,
       l10n.items,
       l10n.maps,
+      l10n.missions,
       l10n.buildCrafter,
       l10n.buildOptimizer,
     ]);
@@ -46,6 +48,7 @@ void main() {
     expect(AppSection.skills.screen, isA<SkillList>());
     expect(AppSection.items.screen, isA<ItemList>());
     expect(AppSection.locations.screen, isA<MapsList>());
+    expect(AppSection.missions.screen, isA<MissionsList>());
     expect(AppSection.buildCrafter.screen, isA<BuildCrafterScreen>());
     expect(AppSection.buildOptimizer.screen, isA<BuildOptimizerScreen>());
   });
@@ -94,6 +97,7 @@ void main() {
       AppSection.skills,
       AppSection.items,
       AppSection.locations,
+      AppSection.missions,
       AppSection.monsters,
     ];
 

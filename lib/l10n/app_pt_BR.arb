@@ -298,5 +298,6 @@
   "announcementsNew": "Avisos (novo)",
   "loadingAnnouncements": "Carregando avisos...",
   "noAnnouncements": "Ainda não há avisos",
-  "openLink": "Abrir link"
+  "openLink": "Abrir link",
+  "loadingMissions": "Carregando missões..."
 }

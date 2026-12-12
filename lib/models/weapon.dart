@@ -277,8 +277,8 @@ class Weapon {
         // También buscar phial damage si existe
         final hasPhialDamage = specialsData.any((special) {
           if (special is Map<String, dynamic>) {
-            final damage = (special['phial'] as Map<String, dynamic>?)?['damage']
-                as Map<String, dynamic>?;
+            final damage = (special['phial']
+                as Map<String, dynamic>?)?['damage'] as Map<String, dynamic>?;
             return ((damage?['raw'] as num?) ?? 0) > 0;
           }
           return false;
