@@ -1,6 +1,28 @@
 {
   "announcements": [
     {
+      "id": "2026-12-api-resolved",
+      "date": "2026-12-13",
+      "title": {
+        "en": "Data service is working again",
+        "es": "El servicio de datos ya funciona",
+        "fr": "Le service de données fonctionne à nouveau",
+        "it": "Il servizio dati funziona di nuovo",
+        "pl": "Usługa danych znów działa",
+        "pt": "O serviço de dados voltou a funcionar",
+        "de": "Der Datendienst funktioniert wieder"
+      },
+      "body": {
+        "en": "The problems with the game data service are fixed. If something still doesn't load, try again. Thanks for your patience!",
+        "es": "La incidencia con el servicio de datos del juego ya está arreglada. Si algo sigue sin cargar, vuelve a intentarlo. ¡Gracias por la paciencia!",
+        "fr": "Les problèmes du service de données du jeu sont résolus. Si quelque chose ne se charge toujours pas, réessayez. Merci pour votre patience !",
+        "it": "I problemi del servizio dati del gioco sono risolti. Se qualcosa ancora non si carica, riprova. Grazie per la pazienza!",
+        "pl": "Problemy z usługą danych gry zostały naprawione. Jeśli coś nadal się nie wczytuje, spróbuj ponownie. Dziękujemy za cierpliwość!",
+        "pt": "Os problemas no serviço de dados do jogo foram resolvidos. Se algo ainda não carregar, tente novamente. Obrigado pela paciência!",
+        "de": "Die Probleme mit dem Spieldaten-Dienst sind behoben. Falls etwas noch nicht lädt, versuche es erneut. Danke für deine Geduld!"
+      }
+    },
+    {
       "id": "2026-12-api-incident",
       "date": "2026-12-12",
       "title": {
