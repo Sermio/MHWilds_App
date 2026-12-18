@@ -1,6 +1,28 @@
 {
   "announcements": [
     {
+      "id": "2026-12-missions-small-monsters",
+      "date": "2026-12-18",
+      "title": {
+        "en": "New: missions and small monsters",
+        "es": "Novedad: misiones y monstruos pequeños",
+        "fr": "Nouveau : missions et petits monstres",
+        "it": "Novità: missioni e mostri piccoli",
+        "pl": "Nowość: misje i małe potwory",
+        "pt": "Novidade: missões e monstros pequenos",
+        "de": "Neu: Missionen und kleine Monster"
+      },
+      "body": {
+        "en": "• New Missions section: objectives, locations, target monsters and rewards.\n• Small monsters are now in the monster list; filter them by type.\n• Items now show which small monsters drop them.\n• Data updates straight from the game database.",
+        "es": "• Nueva sección de Misiones: objetivos, zonas, monstruos objetivo y recompensas.\n• Los monstruos pequeños ya están en la lista de monstruos; fíltralos por tipo.\n• Los items muestran qué monstruos pequeños los sueltan.\n• Los datos se actualizan directamente desde la base de datos del juego.",
+        "fr": "• Nouvelle section Missions : objectifs, zones, monstres cibles et récompenses.\n• Les petits monstres sont dans la liste des monstres ; filtrez-les par type.\n• Les objets indiquent quels petits monstres les laissent tomber.\n• Les données se mettent à jour directement depuis la base de données du jeu.",
+        "it": "• Nuova sezione Missioni: obiettivi, zone, mostri bersaglio e ricompense.\n• I mostri piccoli sono nella lista dei mostri; filtrali per tipo.\n• Gli oggetti mostrano quali mostri piccoli li rilasciano.\n• I dati si aggiornano direttamente dal database del gioco.",
+        "pl": "• Nowa sekcja Misje: cele, lokacje, potwory docelowe i nagrody.\n• Małe potwory są teraz na liście potworów; filtruj je według typu.\n• Przedmioty pokazują, które małe potwory je upuszczają.\n• Dane aktualizują się bezpośrednio z bazy danych gry.",
+        "pt": "• Nova seção de Missões: objetivos, zonas, monstros-alvo e recompensas.\n• Os monstros pequenos já estão na lista de monstros; filtre por tipo.\n• Os itens mostram que monstros pequenos os soltam.\n• Os dados são atualizados diretamente do banco de dados do jogo.",
+        "de": "• Neuer Bereich Missionen: Ziele, Gebiete, Zielmonster und Belohnungen.\n• Kleine Monster sind jetzt in der Monsterliste; nach Typ filterbar.\n• Gegenstände zeigen, welche kleinen Monster sie fallen lassen.\n• Daten werden direkt aus der Spieldatenbank aktualisiert."
+      }
+    },
+    {
       "id": "2026-10-big-update",
       "date": "2026-10-17",
       "title": {
