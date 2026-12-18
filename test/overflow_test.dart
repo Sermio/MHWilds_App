@@ -89,7 +89,7 @@ void main() {
 
   testWidgets('detalle de monstruos sin overflow', (tester) async {
     final data = await FixtureProviders.load(tester);
-    for (final m in data.monsters.allMonsters.take(3)) {
+    for (final m in data.monsters.allMonsters) {
       await pumpAtStress(tester, MonsterDetails(monsterId: m.id), data: data);
       await scrollThrough(tester, pages: 8);
       expectNoOverflow(tester, reason: 'monstruo ${m.name}');

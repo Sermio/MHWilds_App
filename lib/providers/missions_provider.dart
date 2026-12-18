@@ -13,7 +13,7 @@ class MissionsProvider extends CatalogProvider<Mission, MissionFilter> {
 
   @override
   Stream<Data<List<Mission>>> watch({required bool force}) =>
-      MissionsApi.watchMissions(lang: language);
+      MissionsApi.watchMissions(force: force, lang: language, api: api);
 
   /// Por tipo (historia primero) y, dentro de cada uno, por el orden del juego.
   @override

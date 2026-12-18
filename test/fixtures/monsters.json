@@ -3698,5 +3698,138 @@
     ],
     "id": 3,
     "gameId": -1547364608
+  },
+  {
+    "species": "fanged-beast",
+    "name": "Blango",
+    "description": "Fanged beasts with snow-white pelts. Blango travel in packs with a Blangonga at the head, working together to eliminate intruders.",
+    "ailments": [],
+    "locations": [
+      {
+        "name": "Iceshard Cliffs",
+        "zoneCount": 20,
+        "id": 5,
+        "gameId": 1182228864
+      }
+    ],
+    "rewards": [
+      {
+        "item": {
+          "id": 59,
+          "gameId": 61,
+          "rarity": 6,
+          "name": "Colossal Bone",
+          "description": "A massive bone from a beast. Carefully cut out and used for crafting.",
+          "value": 425,
+          "carryLimit": 99,
+          "recipes": [],
+          "icon": {
+            "id": 42,
+            "kind": "bone",
+            "colorId": 1,
+            "color": "white"
+          }
+        },
+        "conditions": [
+          {
+            "kind": "carve",
+            "rank": "high",
+            "quantity": 1,
+            "chance": 50,
+            "part": null,
+            "id": 22139
+          },
+          {
+            "kind": "carve-rotten",
+            "rank": "high",
+            "quantity": 1,
+            "chance": 100,
+            "part": null,
+            "id": 22140
+          }
+        ],
+        "id": 6198
+      },
+      {
+        "item": {
+          "id": 527,
+          "gameId": 577,
+          "rarity": 6,
+          "name": "Blango Pelt+",
+          "description": "A high-quality Blango pelt. Difficult to process, but valuable nonetheless.",
+          "value": 425,
+          "carryLimit": 99,
+          "recipes": [],
+          "icon": {
+            "id": 44,
+            "kind": "hide",
+            "colorId": 1,
+            "color": "white"
+          }
+        },
+        "conditions": [
+          {
+            "kind": "carve",
+            "rank": "high",
+            "quantity": 1,
+            "chance": 50,
+            "part": null,
+            "id": 22141
+          }
+        ],
+        "id": 6199
+      }
+    ],
+    "elements": [],
+    "features": "Fanged beasts with snow-white pelts. Blango generally travel in groups with a Blangonga leading them. As a pack, they work together efficiently to eliminate threats to their territory, responding instantly to their leader's commands.",
+    "baseHealth": 120,
+    "parts": [
+      {
+        "kind": "body",
+        "monster": {
+          "id": 35
+        },
+        "multipliers": {
+          "slash": 0.65,
+          "blunt": 0.6,
+          "pierce": 0.65,
+          "fire": 0.4,
+          "water": 0.05,
+          "thunder": 0.15,
+          "ice": 0,
+          "dragon": 0,
+          "stun": 0
+        },
+        "part": "body",
+        "name": "body",
+        "health": 30,
+        "kinsectEssence": "red",
+        "id": 2920
+      },
+      {
+        "kind": "head",
+        "monster": {
+          "id": 35
+        },
+        "multipliers": {
+          "slash": 0.65,
+          "blunt": 0.6,
+          "pierce": 0.65,
+          "fire": 0.4,
+          "water": 0.05,
+          "thunder": 0.15,
+          "ice": 0,
+          "dragon": 0,
+          "stun": 1
+        },
+        "part": "head",
+        "name": "head",
+        "health": 25,
+        "kinsectEssence": "red",
+        "id": 2921
+      }
+    ],
+    "id": 35,
+    "gameId": -1691669248
   }
 ]

@@ -208,6 +208,9 @@
   "requiredMaterials": "Required Materials:",
   "skillRanks": "Skill Ranks:",
   "rank": "Rank",
+  "monsterType": "Type",
+  "monsterTypeLarge": "Large monsters",
+  "monsterTypeSmall": "Small monsters",
   "errorLoadingSkills": "Error loading skills",
   "noSkillsAvailable": "No skills available",
   "craftingMaterials": "Crafting Materials",
@@ -388,7 +391,6 @@
   "missionZenny": "Zenny",
   "missionHrPoints": "HR points",
   "missionGuildPoints": "Guild points",
-  "missionSmallMonsters": "Small monsters",
   "missionChapter": "Chapter {n}",
   "@missionChapter": {
     "placeholders": {

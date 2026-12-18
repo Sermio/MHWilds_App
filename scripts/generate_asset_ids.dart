@@ -13,8 +13,11 @@ String slug(String name) =>
     name.toLowerCase().replaceAll(' ', '_').replaceAll("'", '_');
 
 Future<Map<int, String>> _names(HttpClient client, String endpoint) async {
-  final uri = Uri.parse('$_base/$endpoint')
-      .replace(queryParameters: {'p': '{"id":true,"name":true}'});
+  final uri = Uri.parse('$_base/$endpoint').replace(queryParameters: {
+    'p': '{"id":true,"name":true}',
+    // Monstruos pequeños: opcional en la API hasta el 2027-01-23.
+    if (endpoint == 'monsters') 'includeSmallMonsters': 'true',
+  });
   final res = await (await client.getUrl(uri)).close();
   if (res.statusCode != 200) {
     throw HttpException('$endpoint -> ${res.statusCode}');
@@ -32,7 +35,11 @@ Map<int, String> _existing(
     String label, Map<int, String> names, String Function(String) path) {
   final out = <int, String>{};
   names.forEach((id, name) {
-    final p = path(slug(name));
+    var p = path(slug(name));
+    // Variantes como «Ceratonoth (Male)» usan la imagen del nombre base.
+    if (!File(p).existsSync()) {
+      p = path(slug(name.replaceFirst(RegExp(r'\s*\(.*\)$'), '')));
+    }
     if (File(p).existsSync()) {
       out[id] = p;
     } else {

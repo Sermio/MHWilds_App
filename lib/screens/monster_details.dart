@@ -110,11 +110,15 @@ class _MonsterDetailsState extends State<MonsterDetails> {
                 if (monster.size != null)
                   MonsterSizeSection(sizes: monster.size!),
                 const SizedBox(height: 20),
-                MonsterWeaknessesSection(
-                  weaknesses: monster.weaknesses,
-                  resistances: monster.resistances,
-                ),
-                const SizedBox(height: 20),
+                // Los monstruos pequeños no traen debilidades ni resistencias.
+                if (monster.weaknesses.isNotEmpty ||
+                    monster.resistances.isNotEmpty) ...[
+                  MonsterWeaknessesSection(
+                    weaknesses: monster.weaknesses,
+                    resistances: monster.resistances,
+                  ),
+                  const SizedBox(height: 20),
+                ],
                 if (monster.breakableParts.isNotEmpty) ...[
                   MonsterBreakablePartsSection(parts: monster.breakableParts),
                   const SizedBox(height: 20),

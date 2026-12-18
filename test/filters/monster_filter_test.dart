@@ -11,7 +11,8 @@ void main() {
       filterMonsters(monsters, f).map((m) => m.name).toList();
 
   test('filtro vacío devuelve todos y la lista vacía no falla', () {
-    expect(filterMonsters(monsters, const MonsterFilter()), hasLength(3));
+    expect(filterMonsters(monsters, const MonsterFilter()),
+        hasLength(monsters.length));
     expect(filterMonsters([], const MonsterFilter(name: 'x')), isEmpty);
   });
 
@@ -21,6 +22,20 @@ void main() {
         names(const MonsterFilter(name: 'guardián')), ['Guardian Doshaguma']);
     expect(
         names(const MonsterFilter(name: 'guardian')), ['Guardian Doshaguma']);
+  });
+
+  test('tipo: pequeños (sin tamaño en la API actual) y grandes', () {
+    expect(names(const MonsterFilter(small: true)), ['Blango']);
+    expect(names(const MonsterFilter(small: false)),
+        ['Zoh Shia', 'Guardian Doshaguma', 'Rey Dau']);
+    expect(names(const MonsterFilter()), hasLength(monsters.length));
+  });
+
+  test('tipo: `kind` manda sobre el respaldo por tamaño', () {
+    final large = monsters.firstWhere((m) => m.name == 'Zoh Shia');
+    expect(large.isSmall, isFalse);
+    final json = {...loadFixture('monsters').first, 'kind': 'small'};
+    expect(Monster.fromJson(json).isSmall, isTrue);
   });
 
   test('sin coincidencias', () {

@@ -195,6 +195,9 @@
   "requiredMaterials": "Materiali Richiesti:",
   "skillRanks": "Ranghi di Abilità:",
   "rank": "Rango",
+  "monsterType": "Tipo",
+  "monsterTypeLarge": "Mostri grandi",
+  "monsterTypeSmall": "Mostri piccoli",
   "errorLoadingSkills": "Errore nel caricamento delle abilità",
   "noSkillsAvailable": "Nessuna abilità disponibile",
   "craftingMaterials": "Materiali di Creazione",
@@ -353,7 +356,6 @@
   "missionZenny": "Zenny",
   "missionHrPoints": "Punti GC",
   "missionGuildPoints": "Punti gilda",
-  "missionSmallMonsters": "Mostri piccoli",
   "missionChapter": "Capitolo {n}",
   "@missionChapter": {
     "placeholders": {

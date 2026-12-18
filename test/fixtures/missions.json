@@ -1,0 +1,643 @@
+[
+  {
+    "kind": "main",
+    "tasks": [
+      {
+        "label": "Follow the girl",
+        "id": 263
+      },
+      {
+        "label": "Stagger the monster",
+        "id": 264
+      },
+      {
+        "label": "Shake off the monsters",
+        "id": 265
+      },
+      {
+        "label": "Talk to Alma",
+        "id": 266
+      },
+      {
+        "label": "Mount the Seikret",
+        "id": 267
+      },
+      {
+        "label": "Follow the brother's scent",
+        "id": 268
+      },
+      {
+        "label": "Slay the Chatacabra",
+        "id": 269
+      },
+      {
+        "label": "Check on the others",
+        "id": 270
+      }
+    ],
+    "objective": {
+      "kind": "kill",
+      "location": {
+        "id": 2,
+        "name": "Windward Plains"
+      },
+      "target": {
+        "monster": {
+          "species": "amphibian",
+          "name": "Chatacabra",
+          "id": 14,
+          "gameId": 33
+        },
+        "count": 1,
+        "objective": {
+          "id": 118
+        },
+        "id": 118
+      },
+      "id": 118
+    },
+    "gameId": 0,
+    "title": "Desert Trotters",
+    "description": "Beyond an uninhabited expanse to the far\r\neast known as the Forbidden Lands. The\r\nHunter joins the expedition team aboard\r\na sandship. Their mission: to aid the\r\nKeepers, and investigate the unidentified\r\nmonster that destroyed the people's\r\nvillage, known as the White Wraith.",
+    "sort": 0,
+    "chapter": {
+      "major": 1,
+      "minor": 1
+    },
+    "rewards": {
+      "mission": {
+        "id": 48
+      },
+      "zenny": 0,
+      "hunterRankPoints": 0,
+      "guildPoints": 10,
+      "items": [
+        {
+          "item": {
+            "id": 4,
+            "gameId": 5,
+            "rarity": 3,
+            "name": "Max Potion",
+            "description": "Fully restores health and temporarily maximizes the size of your Health Gauge.",
+            "value": 210,
+            "carryLimit": 2,
+            "icon": {
+              "id": 13,
+              "kind": "pill",
+              "colorId": 10,
+              "color": "yellow"
+            }
+          },
+          "amount": 3,
+          "chance": 100,
+          "id": 692
+        },
+        {
+          "item": {
+            "id": 11,
+            "gameId": 12,
+            "rarity": 4,
+            "name": "Lifepowder",
+            "description": "Produces a cloud that heals you and anyone nearby.",
+            "value": 190,
+            "carryLimit": 3,
+            "icon": {
+              "id": 11,
+              "kind": "powder",
+              "colorId": 9,
+              "color": "ivory"
+            }
+          },
+          "amount": 5,
+          "chance": 100,
+          "id": 693
+        }
+      ],
+      "id": 118
+    },
+    "id": 48
+  },
+  {
+    "kind": "main",
+    "tasks": [
+      {
+        "label": "Gather honey for Provisions",
+        "id": 272
+      },
+      {
+        "label": "Follow Y'sai",
+        "id": 273
+      },
+      {
+        "label": "Follow Alma",
+        "id": 274
+      },
+      {
+        "label": "Slay the Bulaqchi",
+        "id": 275
+      },
+      {
+        "label": "Return to Base Camp",
+        "id": 276
+      },
+      {
+        "label": "Talk to Jack the Provisions Manager",
+        "id": 277
+      },
+      {
+        "label": "Talk to Gemma",
+        "id": 278
+      },
+      {
+        "label": "Finish your preparations and talk to Alma",
+        "id": 279
+      },
+      {
+        "label": "Head towards the SOS Flare",
+        "id": 280
+      },
+      {
+        "label": "Hunt the Quematrice",
+        "id": 281
+      },
+      {
+        "label": "Talk to Ferdinand the Researcher",
+        "id": 282
+      },
+      {
+        "label": "Talk to Tom at the Ingredient Center",
+        "id": 283
+      },
+      {
+        "label": "Talk to Y'sai",
+        "id": 284
+      },
+      {
+        "label": "Follow Y'sai",
+        "id": 285
+      },
+      {
+        "label": "Talk to Elder Ela",
+        "id": 286
+      },
+      {
+        "label": "Talk to the woman tending the fire",
+        "id": 287
+      },
+      {
+        "label": "Talk to Y'sai",
+        "id": 288
+      }
+    ],
+    "objective": null,
+    "gameId": 2,
+    "title": "Village of Whispering Winds",
+    "description": "Since the underground passage Nata\r\nescaped through collapsed, the\r\nexpedition team must seek a path to the\r\nKeepers' village topside. For now, the\r\nHunter is tasked with escorting Nona and\r\nY'sai home to their village while the\r\nothers finish setting up Base Camp.",
+    "sort": 3,
+    "chapter": {
+      "major": 1,
+      "minor": 2
+    },
+    "rewards": null,
+    "id": 50
+  },
+  {
+    "kind": "side",
+    "tasks": [
+      {
+        "label": "Capture a Vigorwasp",
+        "id": 408
+      },
+      {
+        "label": "Report to your Palico",
+        "id": 409
+      }
+    ],
+    "objective": null,
+    "gameId": 44,
+    "title": "Healing Help",
+    "description": "Your Palico has requested that you\r\ncapture Vigorwasps to help them test\r\nout their idea on a new recovery\r\nsupport move. It's sure to assist you\r\nin future hunts, so accept and help\r\nyour Palico help you!",
+    "sort": 46,
+    "chapter": null,
+    "rewards": {
+      "mission": {
+        "id": 92
+      },
+      "zenny": 0,
+      "hunterRankPoints": 100,
+      "guildPoints": 50,
+      "items": [
+        {
+          "item": {
+            "id": 2,
+            "gameId": 3,
+            "rarity": 2,
+            "name": "Mega Potion",
+            "description": "Restores a moderate amount of health.",
+            "value": 16,
+            "carryLimit": 10,
+            "icon": {
+              "id": 10,
+              "kind": "potion",
+              "colorId": 14,
+              "color": "green"
+            }
+          },
+          "amount": 10,
+          "chance": 100,
+          "id": 721
+        },
+        {
+          "item": {
+            "id": 2,
+            "gameId": 3,
+            "rarity": 2,
+            "name": "Mega Potion",
+            "description": "Restores a moderate amount of health.",
+            "value": 16,
+            "carryLimit": 10,
+            "icon": {
+              "id": 10,
+              "kind": "potion",
+              "colorId": 14,
+              "color": "green"
+            }
+          },
+          "amount": 10,
+          "chance": 100,
+          "id": 1539
+        }
+      ],
+      "id": 131
+    },
+    "id": 92
+  },
+  {
+    "kind": "extra",
+    "tasks": [
+      {
+        "label": "Talk to Kanya in the Scarlet Forest",
+        "id": 482
+      }
+    ],
+    "objective": {
+      "kind": "hunt",
+      "location": {
+        "id": 3,
+        "name": "Scarlet Forest"
+      },
+      "target": {
+        "monster": {
+          "species": "leviathan",
+          "name": "Mizutsune",
+          "id": 15,
+          "gameId": 32634
+        },
+        "count": 1,
+        "objective": {
+          "id": 156
+        },
+        "id": 156
+      },
+      "id": 156
+    },
+    "gameId": 81,
+    "title": "The Whispering Forest",
+    "description": "Rubrum Unit's handler Kanya has\r\na message for the Hunter, so the group\r\nheads to the Scarlet Forest Base\r\nCamp to hear what she has to say.",
+    "sort": 81,
+    "chapter": {
+      "major": 1,
+      "minor": null
+    },
+    "rewards": {
+      "mission": {
+        "id": 129
+      },
+      "zenny": 0,
+      "hunterRankPoints": 1200,
+      "guildPoints": 150,
+      "items": [
+        {
+          "item": {
+            "id": 198,
+            "gameId": 226,
+            "rarity": 4,
+            "name": "Jeweled Mullet Roe",
+            "description": "These fish eggs truly shine like diamonds. A great finishing touch to any dish.",
+            "value": 100,
+            "carryLimit": 99,
+            "icon": {
+              "id": 14,
+              "kind": "fish",
+              "colorId": 7,
+              "color": "orange"
+            }
+          },
+          "amount": 10,
+          "chance": 100,
+          "id": 792
+        },
+        {
+          "item": {
+            "id": 631,
+            "gameId": 684,
+            "rarity": 4,
+            "name": "Whetfish Fin+",
+            "description": "A fish fin used to sharpen weapons. Works better than a whetstone and can be reused if you're lucky.",
+            "value": 45,
+            "carryLimit": 5,
+            "icon": {
+              "id": 43,
+              "kind": "scale",
+              "colorId": 10,
+              "color": "yellow"
+            }
+          },
+          "amount": 3,
+          "chance": 100,
+          "id": 793
+        }
+      ],
+      "id": 167
+    },
+    "id": 129
+  },
+  {
+    "kind": "optional",
+    "clientName": "Alma (Avis Unit)",
+    "level": 7,
+    "icon": "quest",
+    "timeLimitMinutes": 50,
+    "lives": 3,
+    "objective": {
+      "kind": "hunt",
+      "location": {
+        "id": 2,
+        "name": "Windward Plains"
+      },
+      "target": {
+        "monster": {
+          "species": "flying-wyvern",
+          "name": "Arkveld",
+          "id": 20,
+          "gameId": 746996864
+        },
+        "count": 1,
+        "objective": {
+          "id": 1
+        },
+        "id": 1
+      },
+      "id": 1
+    },
+    "gameId": -2086928384,
+    "title": "The Chains of Life",
+    "description": "An investigator surveying the Forbidden Lands has reported\r\na particularly formidable large monster. Please check the\r\nrequest details before you head out to investigate.",
+    "sort": 76,
+    "chapter": null,
+    "rewards": {
+      "mission": {
+        "id": 1
+      },
+      "zenny": 22320,
+      "hunterRankPoints": 1625,
+      "guildPoints": 487,
+      "items": [
+        {
+          "item": {
+            "id": 60,
+            "gameId": 62,
+            "rarity": 7,
+            "name": "Dragonbone Relic",
+            "description": "A high-quality bone taken from a bonepile. The remains of a dragon that once roamed these lands.",
+            "value": 1600,
+            "carryLimit": 99,
+            "icon": {
+              "id": 42,
+              "kind": "bone",
+              "colorId": 9,
+              "color": "ivory"
+            }
+          },
+          "amount": 1,
+          "chance": 7,
+          "id": 1
+        },
+        {
+          "item": {
+            "id": 134,
+            "gameId": 158,
+            "rarity": 6,
+            "name": "Ancient Orb - Armor",
+            "description": "A sphere with incredible power that is revealed through appraisal. Becomes a defensive decoration.",
+            "value": 0,
+            "carryLimit": 10,
+            "icon": {
+              "id": 56,
+              "kind": "mystery-decoration",
+              "colorId": 16,
+              "color": "sky"
+            }
+          },
+          "amount": 1,
+          "chance": 15,
+          "id": 2
+        }
+      ],
+      "id": 1
+    },
+    "id": 1
+  },
+  {
+    "kind": "optional",
+    "clientName": "Alma (Avis Unit)",
+    "level": 5,
+    "icon": "quest",
+    "timeLimitMinutes": 50,
+    "lives": 3,
+    "objective": {
+      "kind": "hunt",
+      "location": {
+        "id": 5,
+        "name": "Iceshard Cliffs"
+      },
+      "target": {
+        "monster": {
+          "species": "fanged-beast",
+          "name": "Blangonga",
+          "id": 30,
+          "gameId": 2129596800
+        },
+        "count": 1,
+        "objective": {
+          "id": 3
+        },
+        "id": 3
+      },
+      "id": 3
+    },
+    "gameId": -2081832320,
+    "title": "What We Protect",
+    "description": "Forgive me... I let down my guard and a Blangonga severely\r\ninjured the investigation team. The Guild agrees that we can't\r\nlet such an aggressive monster run amok; please, go hunt it.",
+    "sort": 52,
+    "chapter": null,
+    "rewards": {
+      "mission": {
+        "id": 3
+      },
+      "zenny": 16560,
+      "hunterRankPoints": 825,
+      "guildPoints": 247,
+      "items": [
+        {
+          "item": {
+            "id": 54,
+            "gameId": 56,
+            "rarity": 6,
+            "name": "Carbalite Ore",
+            "description": "Ore obtained from mining outcrops. Still under research, but known to yield highly pure metal.",
+            "value": 680,
+            "carryLimit": 10,
+            "icon": {
+              "id": 38,
+              "kind": "ore",
+              "colorId": 20,
+              "color": "purple"
+            }
+          },
+          "amount": 1,
+          "chance": 10,
+          "id": 13
+        },
+        {
+          "item": {
+            "id": 133,
+            "gameId": 157,
+            "rarity": 5,
+            "name": "Glowing Orb - Armor",
+            "description": "A sphere with hidden power that is revealed through appraisal. Becomes a defensive decoration.",
+            "value": 0,
+            "carryLimit": 10,
+            "icon": {
+              "id": 56,
+              "kind": "mystery-decoration",
+              "colorId": 17,
+              "color": "blue"
+            }
+          },
+          "amount": 1,
+          "chance": 15,
+          "id": 14
+        }
+      ],
+      "id": 3
+    },
+    "id": 3
+  },
+  {
+    "kind": "assignment",
+    "clientName": "Erik (Astrum Unit)",
+    "level": 2,
+    "icon": "quest",
+    "timeLimitMinutes": 50,
+    "lives": 3,
+    "objective": {
+      "kind": "kill",
+      "location": {
+        "id": 2,
+        "name": "Windward Plains"
+      },
+      "target": {
+        "monster": {
+          "species": "flying-wyvern",
+          "name": "Rey Dau",
+          "id": 3,
+          "gameId": -1547364608
+        },
+        "count": 1,
+        "objective": {
+          "id": 2
+        },
+        "id": 2
+      },
+      "id": 2
+    },
+    "gameId": -2085359872,
+    "title": "A Merciless Glare",
+    "description": "A monster—suspected to be the desert's apex predator—\r\nand the White Wraith have been spotted atop Wind's Gasp.\r\nThe apex predator began to rampage in the wake of the\r\nWhite Wraith's absence. The monster must be slain for the\r\nsafety of the village.",
+    "sort": 13,
+    "chapter": null,
+    "rewards": {
+      "mission": {
+        "id": 2
+      },
+      "zenny": 8280,
+      "hunterRankPoints": 90,
+      "guildPoints": 45,
+      "items": [
+        {
+          "item": {
+            "id": 24,
+            "gameId": 26,
+            "rarity": 1,
+            "name": "Herb",
+            "description": "A primary ingredient in potions.",
+            "value": 2,
+            "carryLimit": 10,
+            "icon": {
+              "id": 9,
+              "kind": "plant",
+              "colorId": 14,
+              "color": "green"
+            }
+          },
+          "amount": 2,
+          "chance": 15,
+          "id": 7
+        },
+        {
+          "item": {
+            "id": 26,
+            "gameId": 28,
+            "rarity": 2,
+            "name": "Honey",
+            "description": "Highly nutritious honey. Combine with potions to make the more potent mega potion.",
+            "value": 45,
+            "carryLimit": 10,
+            "icon": {
+              "id": 8,
+              "kind": "honey",
+              "colorId": 7,
+              "color": "orange"
+            }
+          },
+          "amount": 2,
+          "chance": 14,
+          "id": 8
+        }
+      ],
+      "id": 2
+    },
+    "id": 2
+  },
+  {
+    "kind": "main",
+    "tasks": [
+      {
+        "label": "Talk to Alma",
+        "id": 271
+      }
+    ],
+    "objective": null,
+    "gameId": 1,
+    "title": "The Beginning",
+    "description": "Since the underground passage Nata\r\nescaped through collapsed, the\r\nexpedition team must seek a path to the\r\nKeepers' village topside. For now, the\r\nHunter is tasked with escorting Nona and\r\nY'sai home to their village while the\r\nothers finish setting up Base Camp.",
+    "sort": 2,
+    "chapter": {
+      "major": 1,
+      "minor": 2
+    },
+    "rewards": null,
+    "id": 49
+  }
+]

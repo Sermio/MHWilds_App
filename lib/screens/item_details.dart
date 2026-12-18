@@ -29,6 +29,8 @@ class ItemDetails extends StatelessWidget {
     final Map<int, Item> itemsById = {
       for (final itemData in itemsProvider.allItems) itemData.id: itemData,
     };
+    // Los ítems incrustados (recompensas de misiones) no traen `recipes`.
+    final item = itemsById[this.item.id] ?? this.item;
 
     final monstersWithItem = allMonsters.where((monster) {
       return monster.rewards.any((reward) => reward.item.id == item.id);

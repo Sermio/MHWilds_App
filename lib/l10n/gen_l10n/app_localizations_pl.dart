@@ -500,6 +500,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get rank => 'Ranga';
 
   @override
+  String get monsterType => 'Typ';
+
+  @override
+  String get monsterTypeLarge => 'Duże potwory';
+
+  @override
+  String get monsterTypeSmall => 'Małe potwory';
+
+  @override
   String get errorLoadingSkills => 'Błąd podczas ładowania umiejętności';
 
   @override
@@ -1016,9 +1025,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get missionGuildPoints => 'Punkty gildii';
-
-  @override
-  String get missionSmallMonsters => 'Małe potwory';
 
   @override
   String missionChapter(int n) {

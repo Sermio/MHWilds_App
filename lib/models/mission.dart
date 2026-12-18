@@ -1,4 +1,6 @@
-/// Tipo de misión tal y como lo escribe el merger (`kind`).
+import 'package:mhwilds_app/models/item.dart';
+
+/// Tipo de misión (`kind`, discriminante de la unión en la API).
 enum MissionKind {
   main,
   side,
@@ -39,26 +41,14 @@ enum ObjectiveKind {
       };
 }
 
-/// Elige [lang] de un mapa de traducciones; si falta, inglés y luego cualquiera.
-/// Sustituye los saltos de línea del juego por espacios (unen una palabra
-/// partida con guion: «Auf-\r\ngabe» → «Aufgabe»).
-String localizedText(Object? map, String lang) {
-  if (map is! Map) return '';
-  String? pick(String k) {
-    final v = map[k];
-    return v is String && v.trim().isNotEmpty ? v : null;
-  }
-
-  final raw = pick(lang) ??
-      pick('en') ??
-      map.values
-          .whereType<String>()
-          .firstWhere((s) => s.trim().isNotEmpty, orElse: () => '');
-  return raw
-      .replaceAll(RegExp(r'(?<=\p{L})-\r?\n(?=\p{Ll})', unicode: true), '')
-      .replaceAll(RegExp(r'\s*\r?\n\s*'), ' ')
-      .trim();
-}
+/// Los textos del juego traen saltos de línea fijos: se cambian por espacios y
+/// se unen las palabras partidas con guion («Auf-\r\ngabe» → «Aufgabe»).
+String cleanGameText(Object? text) => text is String
+    ? text
+        .replaceAll(RegExp(r'(?<=\p{L})-\r?\n(?=\p{Ll})', unicode: true), '')
+        .replaceAll(RegExp(r'\s*\r?\n\s*'), ' ')
+        .trim()
+    : '';
 
 class MissionChapter {
   const MissionChapter(this.major, this.minor);
@@ -74,9 +64,12 @@ class MissionChapter {
   String toString() => minor == null ? '$major' : '$major.$minor';
 }
 
+/// Monstruo objetivo, tal y como viene incrustado en la misión.
 class MonsterTarget {
-  const MonsterTarget({required this.monsterGameId, required this.count});
-  final int monsterGameId;
+  const MonsterTarget(
+      {required this.monsterId, required this.name, required this.count});
+  final int monsterId;
+  final String name;
   final int count;
 }
 
@@ -84,46 +77,52 @@ class MissionObjective {
   const MissionObjective({
     required this.kind,
     required this.targets,
-    required this.stageGameId,
-    required this.maxPlayers,
+    this.locationId,
+    this.locationName,
+    this.maxPlayers,
     this.hunterRank,
   });
 
   final ObjectiveKind kind;
   final List<MonsterTarget> targets;
-  final int stageGameId;
-  final int maxPlayers;
+  final int? locationId;
+  final String? locationName;
+  final int? maxPlayers;
   final int? hunterRank;
 
-  /// Los objetivos repetidos (p. ej. dos Ajarakan) se suman en una sola entrada.
+  /// `target` es un objeto según la documentación; también se acepta una lista
+  /// por si llegan varios. Los repetidos (dos Ajarakan) se suman en una entrada.
   factory MissionObjective.fromJson(Map<String, dynamic> json) {
-    final counts = <int, int>{};
-    final target = json['target'];
-    if (target is Map && target['kind'] == 'monster') {
-      for (final v in (target['values'] as List? ?? const [])
-          .cast<Map<String, dynamic>>()) {
-        final id = v['monster_id'] as int;
-        counts[id] = (counts[id] ?? 0) + ((v['count'] as int?) ?? 1);
-      }
+    final raw = json['target'];
+    final targets = <int, MonsterTarget>{};
+    for (final Object? t in [if (raw is List) ...raw else raw]) {
+      if (t is! Map) continue;
+      final monster = t['monster'];
+      if (monster is! Map || monster['id'] is! int) continue;
+      final id = monster['id'] as int;
+      targets[id] = MonsterTarget(
+        monsterId: id,
+        name: monster['name'] as String? ?? '',
+        count: (targets[id]?.count ?? 0) + ((t['count'] as int?) ?? 1),
+      );
     }
     final req = json['requirements'] as Map? ?? const {};
+    final location = json['location'] as Map?;
     return MissionObjective(
       kind: ObjectiveKind.parse(json['kind']),
-      targets: [
-        for (final e in counts.entries)
-          MonsterTarget(monsterGameId: e.key, count: e.value)
-      ],
-      stageGameId: json['location'] as int,
-      maxPlayers: (req['max_players'] as int?) ?? 4,
-      hunterRank: req['hunter_rank'] as int?,
+      targets: targets.values.toList(),
+      locationId: location?['id'] as int?,
+      locationName: location?['name'] as String?,
+      maxPlayers: req['maxPlayers'] as int?,
+      hunterRank: req['hunterRank'] as int?,
     );
   }
 }
 
 class MissionItemReward {
   const MissionItemReward(
-      {required this.itemGameId, required this.amount, required this.chance});
-  final int itemGameId;
+      {required this.item, required this.amount, required this.chance});
+  final Item item;
   final int amount;
   final int chance;
 }
@@ -141,25 +140,29 @@ class MissionRewards {
   final int guildPoints;
   final List<MissionItemReward> items;
 
+  bool get isEmpty =>
+      zenny == 0 && hunterRankPoints == 0 && guildPoints == 0 && items.isEmpty;
+
   factory MissionRewards.fromJson(Map<String, dynamic> json) => MissionRewards(
         zenny: (json['zenny'] as int?) ?? 0,
-        hunterRankPoints: (json['hunter_rank_points'] as int?) ?? 0,
-        guildPoints: (json['guild_points'] as int?) ?? 0,
+        hunterRankPoints: (json['hunterRankPoints'] as int?) ?? 0,
+        guildPoints: (json['guildPoints'] as int?) ?? 0,
         items: [
           for (final i in (json['items'] as List? ?? const [])
               .cast<Map<String, dynamic>>())
-            MissionItemReward(
-              itemGameId: i['item_id'] as int,
-              amount: (i['amount'] as int?) ?? 1,
-              chance: (i['chance'] as int?) ?? 100,
-            )
+            if (i['item'] is Map<String, dynamic>)
+              MissionItemReward(
+                item: Item.fromJson(i['item'] as Map<String, dynamic>),
+                amount: (i['amount'] as int?) ?? 1,
+                chance: (i['chance'] as int?) ?? 100,
+              )
         ],
       );
 }
 
 class Mission {
   const Mission({
-    required this.gameId,
+    required this.id,
     required this.kind,
     required this.title,
     required this.description,
@@ -174,8 +177,7 @@ class Mission {
     this.rewards,
   });
 
-  /// No es único por sí solo: la clave es ([gameId], [kind]).
-  final int gameId;
+  final int id;
   final MissionKind kind;
   final String title;
   final String description;
@@ -199,32 +201,28 @@ class Mission {
   bool get isQuest =>
       kind == MissionKind.optional || kind == MissionKind.assignment;
 
-  /// Una misión con objetivo de caza (las de «habla con X» no lo tienen).
-  bool get hasObjective => objective != null;
-
-  /// Null si el tipo es desconocido (un tipo nuevo del merger no rompe la app).
-  static Mission? tryFromJson(Map<String, dynamic> json, String lang) {
+  /// Null si el tipo es desconocido (un tipo nuevo de la API no rompe la app).
+  static Mission? tryFromJson(Map<String, dynamic> json) {
     final kind = MissionKind.tryParse(json['kind']);
     if (kind == null) return null;
     final obj = json['objective'];
     final rew = json['rewards'];
+    final client = cleanGameText(json['clientName']);
     return Mission(
-      gameId: json['game_id'] as int,
+      id: json['id'] as int,
       kind: kind,
-      title: localizedText(json['title'], lang),
-      description: localizedText(json['description'], lang),
+      title: cleanGameText(json['title']),
+      description: cleanGameText(json['description']),
       sort: (json['sort'] as int?) ?? 0,
-      clientName: json['client_name'] == null
-          ? null
-          : localizedText(json['client_name'], lang),
+      clientName: client.isEmpty ? null : client,
       level: json['level'] as int?,
-      timeLimitMinutes: json['time_limit_minutes'] as int?,
+      timeLimitMinutes: json['timeLimitMinutes'] as int?,
       lives: json['lives'] as int?,
       chapter: MissionChapter.fromJson(json['chapter']),
       tasks: [
         for (final t in (json['tasks'] as List? ?? const [])
             .cast<Map<String, dynamic>>())
-          localizedText(t['label'], lang)
+          cleanGameText(t['label'])
       ],
       objective:
           obj is Map<String, dynamic> ? MissionObjective.fromJson(obj) : null,
@@ -233,15 +231,9 @@ class Mission {
     );
   }
 
-  /// Lee el JSON del merger: descarta tipos desconocidos y las copias
-  /// (mismo [gameId] y [kind], que solo difieren en `sort`).
-  static List<Mission> listFromJson(List<dynamic> json, String lang) {
-    final seen = <(int, MissionKind)>{};
-    final out = <Mission>[];
-    for (final e in json) {
-      final m = tryFromJson(e as Map<String, dynamic>, lang);
-      if (m != null && seen.add((m.gameId, m.kind))) out.add(m);
-    }
-    return out;
-  }
+  /// Descarta los tipos desconocidos.
+  static List<Mission> listFromJson(List<dynamic> json) => [
+        for (final e in json)
+          if (tryFromJson(e as Map<String, dynamic>) case final m?) m
+      ];
 }

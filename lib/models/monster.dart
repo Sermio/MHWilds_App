@@ -3,9 +3,6 @@ import 'package:mhwilds_app/l10n/gen_l10n/app_localizations.dart';
 
 class Monster {
   final int id;
-
-  /// Id del juego: lo usan las misiones para referirse al monstruo.
-  final int gameId;
   final String kind;
   final String species;
   final List<String> elements;
@@ -25,7 +22,6 @@ class Monster {
 
   Monster({
     required this.id,
-    this.gameId = 0,
     required this.kind,
     required this.species,
     required this.elements,
@@ -47,7 +43,6 @@ class Monster {
   factory Monster.fromJson(Map<String, dynamic> json) {
     return Monster(
       id: json['id'] ?? 0,
-      gameId: json['gameId'] ?? 0,
       kind: json['kind'] ?? '',
       species: json['species'] ?? '',
       elements: List<String>.from(json['elements'] ?? []),
@@ -410,6 +405,10 @@ extension MonsterDisplay on Monster {
   }
 
   /// Returns a sorted list of unique ranks (e.g., "low", "high", "master") based on the monster's rewards.
+  /// shortcut: la API aún no manda `kind`; mientras falte, un monstruo sin
+  /// tamaño es pequeño. Quitar el respaldo cuando `kind` llegue.
+  bool get isSmall => kind.isEmpty ? size == null : kind == 'small';
+
   List<String> get availableRanks {
     final Set<String> ranks = {};
     for (final reward in rewards) {

@@ -32,6 +32,7 @@ const _fixtureByEndpoint = {
   'skills': 'skills',
   'items': 'items',
   'locations': 'locations',
+  'missions': 'missions',
 };
 
 /// Providers de datos reales alimentados con los fixtures, sin red ni disco.

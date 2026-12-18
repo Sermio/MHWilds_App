@@ -1053,6 +1053,24 @@ abstract class AppLocalizations {
   /// **'Rank'**
   String get rank;
 
+  /// No description provided for @monsterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get monsterType;
+
+  /// No description provided for @monsterTypeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large monsters'**
+  String get monsterTypeLarge;
+
+  /// No description provided for @monsterTypeSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small monsters'**
+  String get monsterTypeSmall;
+
   /// No description provided for @errorLoadingSkills.
   ///
   /// In en, this message translates to:
@@ -2018,12 +2036,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Guild points'**
   String get missionGuildPoints;
-
-  /// No description provided for @missionSmallMonsters.
-  ///
-  /// In en, this message translates to:
-  /// **'Small monsters'**
-  String get missionSmallMonsters;
 
   /// No description provided for @missionChapter.
   ///

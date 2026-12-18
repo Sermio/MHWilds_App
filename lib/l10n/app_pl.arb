@@ -204,6 +204,9 @@
   "requiredMaterials": "Wymagane Materiały:",
   "skillRanks": "Rangi Umiejętności:",
   "rank": "Ranga",
+  "monsterType": "Typ",
+  "monsterTypeLarge": "Duże potwory",
+  "monsterTypeSmall": "Małe potwory",
   "errorLoadingSkills": "Błąd podczas ładowania umiejętności",
   "noSkillsAvailable": "Brak dostępnych umiejętności",
   "craftingMaterials": "Materiały do Wytworzenia",
@@ -362,7 +365,6 @@
   "missionZenny": "Zeny",
   "missionHrPoints": "Punkty RŁ",
   "missionGuildPoints": "Punkty gildii",
-  "missionSmallMonsters": "Małe potwory",
   "missionChapter": "Rozdział {n}",
   "@missionChapter": {
     "placeholders": {

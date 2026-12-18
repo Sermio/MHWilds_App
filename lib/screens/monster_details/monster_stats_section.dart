@@ -12,23 +12,19 @@ class MonsterStatsSection extends StatelessWidget {
 
   const MonsterStatsSection({super.key, required this.monster});
 
-  static String formatSizeRange(Monster monster) {
-    if (monster.size != null) {
-      final minSize = monster.size!.mini / 100; // centímetros a metros
-      final maxSize = monster.size!.gold / 100; // corona de oro como máximo
-      return '${minSize.toStringAsFixed(2)} - ${maxSize.toStringAsFixed(2)} m';
-    } else {
-      // Fallback: usar baseHealth como aproximación
-      final baseSize = monster.baseHealth / 100;
-      final minSize = baseSize * 0.9;
-      final maxSize = baseSize * 1.1;
-      return '${minSize.toStringAsFixed(2)} - ${maxSize.toStringAsFixed(2)} m';
-    }
+  /// Null si la API no da tamaños (monstruos pequeños): no se inventa.
+  static String? formatSizeRange(Monster monster) {
+    final size = monster.size;
+    if (size == null) return null;
+    final minSize = size.mini / 100; // centímetros a metros
+    final maxSize = size.gold / 100; // corona de oro como máximo
+    return '${minSize.toStringAsFixed(2)} - ${maxSize.toStringAsFixed(2)} m';
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final sizeRange = formatSizeRange(monster);
     return MonsterSectionCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,13 +39,15 @@ class MonsterStatsSection extends StatelessWidget {
                     value: '${monster.baseHealth}',
                     icon: Icons.favorite),
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _StatCard(
-                    label: l10n.sizeRange,
-                    value: formatSizeRange(monster),
-                    icon: Icons.height),
-              ),
+              if (sizeRange != null) ...[
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _StatCard(
+                      label: l10n.sizeRange,
+                      value: sizeRange,
+                      icon: Icons.height),
+                ),
+              ],
             ],
           ),
           if (monster.elements.isNotEmpty) ...[

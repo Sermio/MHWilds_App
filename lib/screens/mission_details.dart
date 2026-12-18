@@ -5,53 +5,27 @@ import 'package:mhwilds_app/components/material_image.dart';
 import 'package:mhwilds_app/components/monster_icon.dart';
 import 'package:mhwilds_app/components/section_heading.dart';
 import 'package:mhwilds_app/l10n/gen_l10n/app_localizations.dart';
-import 'package:mhwilds_app/models/item.dart';
-import 'package:mhwilds_app/models/location.dart';
 import 'package:mhwilds_app/models/mission.dart';
-import 'package:mhwilds_app/models/monster.dart';
-import 'package:mhwilds_app/providers/items_provider.dart';
-import 'package:mhwilds_app/providers/locations_provider.dart';
-import 'package:mhwilds_app/providers/monsters_provider.dart';
 import 'package:mhwilds_app/screens/item_details.dart';
 import 'package:mhwilds_app/screens/map_details.dart';
 import 'package:mhwilds_app/screens/monster_details.dart';
 import 'package:mhwilds_app/utils/mission_labels.dart';
 import 'package:mhwilds_app/utils/spacing.dart';
-import 'package:provider/provider.dart';
 
-class MissionDetails extends StatefulWidget {
+/// La API incrusta monstruos, zona e ítems en la misión: no hace falta cargar
+/// sus catálogos para mostrarlos.
+class MissionDetails extends StatelessWidget {
   const MissionDetails({super.key, required this.mission});
 
   final Mission mission;
 
   @override
-  State<MissionDetails> createState() => _MissionDetailsState();
-}
-
-class _MissionDetailsState extends State<MissionDetails> {
-  @override
-  void initState() {
-    super.initState();
-    // Monstruos, zonas e ítems se resuelven por gameId: hay que tenerlos cargados.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<MonstersProvider>().fetch();
-      context.read<LocationsProvider>().fetch();
-      context.read<ItemsProvider>().fetch();
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final m = widget.mission;
+    final m = mission;
     final textTheme = Theme.of(context).textTheme;
     final obj = m.objective;
     final rew = m.rewards;
-    final hasRewards = rew != null &&
-        (rew.zenny > 0 ||
-            rew.hunterRankPoints > 0 ||
-            rew.guildPoints > 0 ||
-            rew.items.isNotEmpty);
 
     Widget row(String label, String value) => Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -94,8 +68,9 @@ class _MissionDetailsState extends State<MissionDetails> {
             row(l10n.missionObjective, objectiveKindLabel(l10n, obj.kind)),
             if (obj.hunterRank != null)
               row(l10n.missionHunterRank, '${obj.hunterRank}'),
-            row(l10n.missionMaxPlayers, '${obj.maxPlayers}'),
-            _Location(stageGameId: obj.stageGameId),
+            if (obj.maxPlayers != null)
+              row(l10n.missionMaxPlayers, '${obj.maxPlayers}'),
+            if (obj.locationId != null) _Location(objective: obj),
             const SizedBox(height: AppSpacing.sm),
             for (final t in obj.targets) _Target(target: t),
           ],
@@ -111,7 +86,7 @@ class _MissionDetailsState extends State<MissionDetails> {
                 title: Text(t),
               ),
           ],
-          if (hasRewards) ...[
+          if (rew != null && !rew.isEmpty) ...[
             const SizedBox(height: AppSpacing.md),
             SectionHeading(
                 title: l10n.missionRewards, icon: Icons.card_giftcard),
@@ -130,33 +105,26 @@ class _MissionDetailsState extends State<MissionDetails> {
 }
 
 class _Location extends StatelessWidget {
-  const _Location({required this.stageGameId});
+  const _Location({required this.objective});
 
-  final int stageGameId;
+  final MissionObjective objective;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
-    final MapData? zone = context
-        .watch<LocationsProvider>()
-        .all
-        .where((z) => z.gameId == stageGameId)
-        .firstOrNull;
-    final name = zone?.name ?? l10n.unknownMap;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: LabelValueRow(
         label: Text(l10n.missionLocation, style: textTheme.bodyMedium),
-        value: zone?.id == null
-            ? Text(name, style: textTheme.bodyMedium)
-            : TextButton(
-                onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (_) => MonsterMapDetails(mapId: zone!.id!))),
-                child: Text(name),
-              ),
+        value: TextButton(
+          onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (_) =>
+                      MonsterMapDetails(mapId: objective.locationId!))),
+          child: Text(objective.locationName ?? l10n.unknownMap),
+        ),
       ),
     );
   }
@@ -169,14 +137,6 @@ class _Target extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final Monster? monster = context
-        .watch<MonstersProvider>()
-        .allMonsters
-        .where((x) => x.gameId == target.monsterGameId)
-        .firstOrNull;
-    // Los monstruos pequeños no están en el catálogo de monstruos.
-    final name = monster?.name ?? l10n.missionSmallMonsters;
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: SizedBox(
@@ -184,19 +144,15 @@ class _Target extends StatelessWidget {
         height: 44,
         child: ClipRRect(
           borderRadius: BorderRadius.circular(AppRadius.sm),
-          child: monster == null
-              ? const Icon(Icons.pest_control)
-              : MonsterIcon(monster.id),
+          child: MonsterIcon(target.monsterId),
         ),
       ),
-      title: Text('$name × ${target.count}'),
-      trailing: monster == null ? null : const Icon(Icons.chevron_right),
-      onTap: monster == null
-          ? null
-          : () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (_) => MonsterDetails(monsterId: monster.id))),
+      title: Text('${target.name} × ${target.count}'),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (_) => MonsterDetails(monsterId: target.monsterId))),
     );
   }
 }
@@ -208,21 +164,15 @@ class _ItemReward extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Item? item = context
-        .watch<ItemsProvider>()
-        .allItems
-        .where((i) => i.gameId == reward.itemGameId)
-        .firstOrNull;
+    final item = reward.item;
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: MaterialImage(item: item, width: 40, height: 40),
-      title: Text('${item?.name ?? '…'} × ${reward.amount}'),
+      title: Text('${item.name} × ${reward.amount}'),
       trailing: Text('${reward.chance}%',
           style: Theme.of(context).textTheme.bodyMedium),
-      onTap: item == null
-          ? null
-          : () => Navigator.push(context,
-              MaterialPageRoute(builder: (_) => ItemDetails(item: item))),
+      onTap: () => Navigator.push(
+          context, MaterialPageRoute(builder: (_) => ItemDetails(item: item))),
     );
   }
 }

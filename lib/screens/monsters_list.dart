@@ -325,6 +325,25 @@ class _MonstersListState extends State<MonstersList> {
           options: _speciesOptions(monstersProvider, l10n),
         ),
         ListFilterFieldConfig.select(
+          id: 'type',
+          label: l10n.monsterType,
+          value: monstersProvider.filter.small,
+          onSelectChanged: (small) => monstersProvider.setFilter(
+              monstersProvider.filter.copyWith(small: () => small as bool?)),
+          options: [
+            ListFilterOption(
+                value: false,
+                label: l10n.monsterTypeLarge,
+                leading:
+                    Icon(Icons.pets, size: 20, color: colorScheme.primary)),
+            ListFilterOption(
+                value: true,
+                label: l10n.monsterTypeSmall,
+                leading: Icon(Icons.bug_report,
+                    size: 20, color: colorScheme.primary)),
+          ],
+        ),
+        ListFilterFieldConfig.select(
           id: 'rank',
           label: l10n.rank,
           value: monstersProvider.filter.rank,
