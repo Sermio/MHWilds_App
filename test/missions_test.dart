@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mhwilds_app/api/missions_api.dart';
 import 'package:mhwilds_app/models/item.dart';
@@ -186,6 +186,33 @@ void main() {
       await pumpAtStress(tester, ItemDetails(item: potion),
           data: data, locale: const Locale('en'));
       expect(find.text('Crafting Recipe:'), findsOneWidget);
+    });
+
+    testWidgets('la zona solo es pulsable si hay imágenes del mapa',
+        (tester) async {
+      final data = await FixtureProviders.load(tester);
+      Future<void> pumpZone(int id, String name) async {
+        final m = Mission.tryFromJson({
+          ..._quest(1, 'main'),
+          'objective': {
+            ..._objective,
+            'location': {'id': id, 'name': name},
+          },
+        });
+        await pumpAtStress(tester, MissionDetails(mission: m!), data: data);
+        await tester.scrollUntilVisible(find.text(name), 200,
+            scrollable: find.byType(Scrollable).first);
+      }
+
+      await pumpZone(2, 'Windward Plains');
+      expect(
+          find.widgetWithText(TextButton, 'Windward Plains'), findsOneWidget);
+
+      // Dragontorch Shrine no tiene assets en locationMapAssets.
+      await pumpZone(9999, 'Dragontorch Shrine');
+      expect(find.text('Dragontorch Shrine'), findsOneWidget);
+      expect(
+          find.widgetWithText(TextButton, 'Dragontorch Shrine'), findsNothing);
     });
   });
 }

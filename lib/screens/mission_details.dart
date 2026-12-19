@@ -9,6 +9,7 @@ import 'package:mhwilds_app/models/mission.dart';
 import 'package:mhwilds_app/screens/item_details.dart';
 import 'package:mhwilds_app/screens/map_details.dart';
 import 'package:mhwilds_app/screens/monster_details.dart';
+import 'package:mhwilds_app/utils/asset_ids.g.dart';
 import 'package:mhwilds_app/utils/mission_labels.dart';
 import 'package:mhwilds_app/utils/spacing.dart';
 
@@ -113,18 +114,22 @@ class _Location extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
+    final name = objective.locationName ?? l10n.unknownMap;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: LabelValueRow(
         label: Text(l10n.missionLocation, style: textTheme.bodyMedium),
-        value: TextButton(
-          onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (_) =>
-                      MonsterMapDetails(mapId: objective.locationId!))),
-          child: Text(objective.locationName ?? l10n.unknownMap),
-        ),
+        // Sin imágenes del mapa no hay nada que abrir: texto plano.
+        value: locationMapAssets.containsKey(objective.locationId)
+            ? TextButton(
+                onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) =>
+                            MonsterMapDetails(mapId: objective.locationId!))),
+                child: Text(name),
+              )
+            : Text(name, style: textTheme.bodyMedium),
       ),
     );
   }
